@@ -44,6 +44,7 @@ def call(method, data=None, files=None):
     return r["result"]["message_id"]
 
 LIMIT = 480
+TG_CTA = "Ще більше технік з картами — у моєму Telegram-каналі 👉 https://t.me/psy_mak_infa"
 
 def threads_chunks(text):
     """Розбити текст на шматки ≤LIMIT символів по рядках (для ланцюжка в Threads)."""
@@ -95,8 +96,15 @@ def main():
     text = "\n".join(l for l in text.splitlines() if not l.startswith("(")).strip()
     ids = []
     if only_threads or "--threads" in a:
-        if not (key == "день" and "Питання:" in text):
-            threads_publish(text, image_url, dry)
+        th = text
+        if key == "день" and "Питання:" in text:
+            # Опитування в Threads — питанням з варіантами, відповідь у коментарях
+            q = re.search(r"Питання:\s*(.+)", text).group(1).strip()
+            opts = [l[2:].strip() for l in text.splitlines() if l.startswith("- ")]
+            th = q + "\n\n" + "\n".join(f"{i}. {o}" for i, o in enumerate(opts, 1)) + "\n\nНапиши в коментарях цифру — або свій варіант 💛"
+        if key == "вечір":
+            th = th.rstrip() + "\n\n" + TG_CTA
+        threads_publish(th, image_url, dry)
         if only_threads: return
     if key == "день" and "Питання:" in text:
         q = re.search(r"Питання:\s*(.+)", text).group(1).strip()
