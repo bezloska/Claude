@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Публікація в Telegram-канал з файлу чернетки.
 
-  python3 tools/publish.py <чернетка.md> <ранок|день|вечір> [--photo шлях] [--dry]
+  python3 tools/publish.py <чернетка.md> <ранок|день|вечір> [--photo шлях] [--threads] [--image-url URL] [--dry]
+
+--threads — також опублікувати в Threads (@irina_artcouch_psy): довгий текст — ланцюжком по ≤480 символів.
+--only-threads — тільки Threads. --image-url — публічне посилання на картинку для Threads.
+Ключ Threads підставляє проксі (network secret для graph.threads.net).
 
 Розділ шукається за заголовком '## <emoji> Ранок/День/Вечір'.
 Для 'день' з рядком 'Питання:' і пунктами '- ' публікується анонімне опитування.
 **жирний** -> <b>. Підпис до фото ≤1024 символів, інакше фото і текст окремо.
 Токен — зі змінної TELEGRAM_BOT_TOKEN.
 """
-import html, json, os, re, sys, urllib.request, uuid
+import html, json, os, re, sys, time, urllib.parse, urllib.request, uuid
 
 CHAT = "@psy_mak_infa"
 KEYS = {"ранок": "Ранок", "день": "День", "вечір": "Вечір"}
@@ -39,13 +43,61 @@ def call(method, data=None, files=None):
     if not r.get("ok"): sys.exit(r)
     return r["result"]["message_id"]
 
+LIMIT = 480
+
+def threads_chunks(text):
+    """Розбити текст на шматки ≤LIMIT символів по рядках (для ланцюжка в Threads)."""
+    plain = re.sub(r"\*\*(.+?)\*\*", r"\1", text)
+    out, cur = [], ""
+    for line in plain.split("\n"):
+        while len(line) > LIMIT:
+            cut = line.rfind(". ", 0, LIMIT) + 1 or LIMIT
+            if cur.strip(): out.append(cur.strip()); cur = ""
+            out.append(line[:cut].strip()); line = line[cut:].strip()
+        if cur and len(cur) + 1 + len(line) > LIMIT:
+            out.append(cur.strip()); cur = line
+        else:
+            cur = (cur + "\n" + line) if cur else line
+    if cur.strip(): out.append(cur.strip())
+    return out
+
+def th_post(path, data):
+    req = urllib.request.Request("https://graph.threads.net/v1.0/" + path, data=urllib.parse.urlencode(data).encode())
+    try:
+        return json.load(urllib.request.urlopen(req))
+    except urllib.error.HTTPError as e:
+        sys.exit("Threads: " + e.read().decode())
+
+def threads_publish(text, image_url=None, dry=False):
+    chunks = threads_chunks(text)
+    if dry:
+        for c in chunks: print(f"--- [{len(c)}]\n{c}")
+        return
+    reply_to, first = None, None
+    for i, c in enumerate(chunks):
+        d = {"media_type": "TEXT", "text": c}
+        if i == 0 and image_url: d = {"media_type": "IMAGE", "image_url": image_url, "text": c}
+        if reply_to: d["reply_to_id"] = reply_to
+        cid = th_post("me/threads", d)["id"]
+        time.sleep(8 if i == 0 and image_url else 3)
+        pid = th_post("me/threads_publish", {"creation_id": cid})["id"]
+        reply_to = pid; first = first or pid
+    link = json.load(urllib.request.urlopen(f"https://graph.threads.net/v1.0/{first}?fields=permalink"))["permalink"]
+    print(link)
+
 def main():
     a = sys.argv[1:]; dry = "--dry" in a
+    only_threads = "--only-threads" in a
+    image_url = a[a.index("--image-url") + 1] if "--image-url" in a else None
     photo = a[a.index("--photo") + 1] if "--photo" in a else None
     path, key = a[0], a[1]
     text = section(path, key)
     text = "\n".join(l for l in text.splitlines() if not l.startswith("(")).strip()
     ids = []
+    if only_threads or "--threads" in a:
+        if not (key == "день" and "Питання:" in text):
+            threads_publish(text, image_url, dry)
+        if only_threads: return
     if key == "день" and "Питання:" in text:
         q = re.search(r"Питання:\s*(.+)", text).group(1).strip()
         opts = [l[2:].strip() for l in text.splitlines() if l.startswith("- ")]
