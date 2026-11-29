@@ -4,7 +4,8 @@
   python3 tools/publish.py <чернетка.md> <ранок|день|вечір> [--photo шлях] [--threads] [--image-url URL] [--dry]
 
 --threads — також опублікувати в Threads (@irina_artcouch_psy): довгий текст — ланцюжком по ≤480 символів.
---only-threads — тільки Threads. --image-url — публічне посилання на картинку для Threads.
+--only-threads — тільки Threads. --image-url — публічне посилання на картинку для Threads (кілька через кому = карусель).
+Публічні картинки — репозиторій bezloska/irina-media (/home/user/irina-media), посилання https://raw.githubusercontent.com/bezloska/irina-media/main/<шлях>.
 Ключ Threads підставляє проксі (network secret для graph.threads.net).
 
 Розділ шукається за заголовком '## <emoji> Ранок/День/Вечір'.
@@ -72,16 +73,22 @@ def th_post(path, data):
 
 def threads_publish(text, image_url=None, dry=False):
     chunks = threads_chunks(text)
+    urls = image_url.split(",") if image_url else []
     if dry:
+        print("Threads images:", urls)
         for c in chunks: print(f"--- [{len(c)}]\n{c}")
         return
     reply_to, first = None, None
     for i, c in enumerate(chunks):
         d = {"media_type": "TEXT", "text": c}
-        if i == 0 and image_url: d = {"media_type": "IMAGE", "image_url": image_url, "text": c}
+        if i == 0 and len(urls) == 1: d = {"media_type": "IMAGE", "image_url": urls[0], "text": c}
+        if i == 0 and len(urls) > 1:
+            kids = [th_post("me/threads", {"media_type": "IMAGE", "image_url": u, "is_carousel_item": "true"})["id"] for u in urls]
+            time.sleep(10)
+            d = {"media_type": "CAROUSEL", "children": ",".join(kids), "text": c}
         if reply_to: d["reply_to_id"] = reply_to
         cid = th_post("me/threads", d)["id"]
-        time.sleep(8 if i == 0 and image_url else 3)
+        time.sleep(10 if i == 0 and urls else 3)
         pid = th_post("me/threads_publish", {"creation_id": cid})["id"]
         reply_to = pid; first = first or pid
     link = json.load(urllib.request.urlopen(f"https://graph.threads.net/v1.0/{first}?fields=permalink"))["permalink"]
