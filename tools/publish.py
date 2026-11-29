@@ -15,7 +15,7 @@
 import html, json, os, re, sys, time, urllib.parse, urllib.request, uuid
 
 CHAT = "@psy_mak_infa"
-KEYS = {"ранок": "Ранок", "день": "День", "вечір": "Вечір"}
+KEYS = {"ранок": "Ранок", "день": "День", "вечір": "Вечір", "пост": "Пост"}
 
 def section(path, key):
     t = open(path, encoding="utf-8").read()
@@ -34,14 +34,15 @@ def call(method, data=None, files=None):
         for k, v in data.items():
             body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"\r\n\r\n{v}\r\n'.encode()
         for k, p in files.items():
-            body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"; filename="img.png"\r\nContent-Type: image/png\r\n\r\n'.encode() + open(p, "rb").read() + b"\r\n"
+            body += f'--{b}\r\nContent-Disposition: form-data; name="{k}"; filename="img{'.png' if p.endswith('.png') else '.jpg'}"\r\nContent-Type: {'image/png' if p.endswith('.png') else 'image/jpeg'}\r\n\r\n'.encode() + open(p, "rb").read() + b"\r\n"
         body += f"--{b}--\r\n".encode()
         req = urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={b}"})
     else:
         req = urllib.request.Request(url, data=json.dumps(data).encode(), headers={"Content-Type": "application/json"})
     r = json.load(urllib.request.urlopen(req))
     if not r.get("ok"): sys.exit(r)
-    return r["result"]["message_id"]
+    res = r["result"]
+    return res[0]["message_id"] if isinstance(res, list) else res["message_id"]
 
 LIMIT = 480
 TG_CTA = "Ще більше технік з картами — у моєму Telegram-каналі 👉 https://t.me/psy_mak_infa"
@@ -91,6 +92,7 @@ def main():
     only_threads = "--only-threads" in a
     image_url = a[a.index("--image-url") + 1] if "--image-url" in a else None
     photo = a[a.index("--photo") + 1] if "--photo" in a else None
+    album = a[a.index("--album") + 1].split(",") if "--album" in a else None
     path, key = a[0], a[1]
     text = section(path, key)
     text = "\n".join(l for l in text.splitlines() if not l.startswith("(")).strip()
@@ -114,7 +116,16 @@ def main():
     else:
         h = to_html(text)
         if dry: print(len(h), "chars, photo:", photo); print(h[:300]); return
-        if photo and len(h) <= 1024:
+        if album:
+            media = [{"type": "photo", "media": f"attach://p{i}"} for i in range(len(album))]
+            if len(h) <= 1024:
+                media[0].update(caption=h, parse_mode="HTML")
+            files = {f"p{i}": f for i, f in enumerate(album)}
+            mid = call("sendMediaGroup", {"chat_id": CHAT, "media": json.dumps(media)}, files)
+            ids.append(mid)
+            if len(h) > 1024:
+                ids.append(call("sendMessage", {"chat_id": CHAT, "text": h, "parse_mode": "HTML"}))
+        elif photo and len(h) <= 1024:
             ids.append(call("sendPhoto", {"chat_id": CHAT, "caption": h, "parse_mode": "HTML"}, {"photo": photo}))
         else:
             if photo: ids.append(call("sendPhoto", {"chat_id": CHAT}, {"photo": photo}))
