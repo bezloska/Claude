@@ -5,7 +5,7 @@
 
 Розділ шукається за заголовком '## 📸 Instagram <ранок|день|вечір>' (без цього заголовка — помилка).
 Одна --photo → звичайний пост, 2–10 → карусель, --story → сторіз (одна картинка, без підпису).
-Картинки конвертуються в JPG у 05-медіа/instagram-jpg/, пушаться в публічний репозиторій,
+Картинки конвертуються в JPG у ig/ (латинські назви), пушаться в публічний репозиторій,
 Instagram забирає їх за посиланням raw.githubusercontent.com.
 Ключ підставляє проксі середовища для graph.facebook.com (маркер системного користувача Meta).
 """
@@ -16,7 +16,7 @@ API = "https://graph.facebook.com/v21.0"
 IG_USER = "17841402200085494"  # irina_artcouch_psy
 REPO_RAW = "https://raw.githubusercontent.com/bezloska/Claude"
 ROOT = Path(__file__).resolve().parent.parent
-JPG_DIR = ROOT / "05-медіа" / "instagram-jpg"
+JPG_DIR = ROOT / "ig"  # латиницею: Instagram не забирає файли з кириличних шляхів
 CAPTION_LIMIT = 2200
 
 def section(path, key):
@@ -41,7 +41,9 @@ def to_jpg(src):
     from PIL import Image
     src = (ROOT / src) if not Path(src).is_absolute() else Path(src)
     rel = src.relative_to(ROOT / "05-медіа").with_suffix(".jpg")
-    dst = JPG_DIR / "-".join(rel.parts)
+    tr = dict(zip("абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'", "a b v h g d e ie zh z y i i i k l m n o p r s t u f kh ts ch sh shch  iu ia ".split(" ")))
+    name = "".join(tr.get(c, c) for c in "-".join(rel.parts).lower())
+    dst = JPG_DIR / re.sub(r"[^a-z0-9.\-]+", "-", name)
     if not dst.exists():
         JPG_DIR.mkdir(parents=True, exist_ok=True)
         im = Image.open(src).convert("RGB")
