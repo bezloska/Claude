@@ -44,7 +44,7 @@ def to_jpg(src):
     tr = dict(zip("абвгґдеєжзиіїйклмнопрстуфхцчшщьюя'", "a b v h g d e ie zh z y i i i k l m n o p r s t u f kh ts ch sh shch  iu ia ".split(" ")))
     name = "".join(tr.get(c, c) for c in "-".join(rel.parts).lower())
     dst = JPG_DIR / re.sub(r"[^a-z0-9.\-]+", "-", name)
-    if not dst.exists():
+    if not dst.exists() or dst.stat().st_mtime < src.stat().st_mtime:  # перегенерувати, якщо слайд змінився
         JPG_DIR.mkdir(parents=True, exist_ok=True)
         im = Image.open(src).convert("RGB")
         w, h = im.size  # Instagram: співвідношення від 4:5 до 1.91:1
