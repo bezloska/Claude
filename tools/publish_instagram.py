@@ -65,7 +65,8 @@ def publish_files(files):
         except subprocess.CalledProcessError:
             time.sleep(2 ** (i + 1))
     else: sys.exit("Не вдалося запушити картинки")
-    urls = [f"{REPO_RAW}/{urllib.parse.quote(branch)}/" + urllib.parse.quote(str(f.relative_to(ROOT))) for f in files]
+    sha = git("rev-parse", "HEAD")  # посилання на конкретний коміт — без застарілого кешу raw.githubusercontent
+    urls = [f"{REPO_RAW}/{sha}/" + urllib.parse.quote(str(f.relative_to(ROOT))) for f in files]
     for u in urls:  # чекаємо, поки GitHub віддасть файл
         for _ in range(20):
             try:
