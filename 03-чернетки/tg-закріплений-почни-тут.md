@@ -15,7 +15,7 @@
 🌐 Хто я і як працюю: iryna-kasianenko.pages.dev
 🃏 Простір колод МАК: prostir-kolod-mak.pages.dev
 Тут можна працювати онлайн з моїми колодами, картами й книгами. Доступ — за підпискою.
-📸 Instagram: @irina_artcouch_psy
+📸 Instagram і ✈️ Telegram: @irina_artcouch_psy
 
 **Що можна замовити**
 • Консультація — напиши мені
@@ -24,6 +24,6 @@
 • Колода «Галерея спогадів» — слово «ГАЛЕРЕЯ»
 • Свою колоду, гру чи книгу в онлайн — слово «ПЛАТФОРМА»
 
-Пиши мені в директ Instagram @irina_artcouch_psy 💛
+Пиши мені в особисті — в Instagram чи Telegram, як зручніше 💛
 
 Ваша Ірина ArtCoach
