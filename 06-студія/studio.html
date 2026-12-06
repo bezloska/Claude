@@ -1,0 +1,394 @@
+<title>Студія Ірини ArtCoach</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,600;1,700&family=Montserrat:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, festive: same world as Iryna's Instagram December slides
+   IDEA a velvet New Year studio: emerald wall, red velvet spine, gold glitter falling, baubles on a tinsel garland
+   PICTURE header garland with swinging baubles + falling gold sparkles; weekly charts as gold/red/green bars on cream cards
+   COLOUR emerald #0f3f2a ground, velvet red #8e1520, gold #c9a45c, cream #f7f0e3 cards, ink #14291f
+   TYPE Playfair Display italic headings, Montserrat text, Caveat for the handle
+   LAYOUT laptop: red sidebar + content 2 cols; phone: red top bar, stacked */
+:root{color-scheme:dark;
+--bg:#0f3f2a;--bg2:#0a2d1e;--red:#8e1520;--red2:#b3202b;--gold:#c9a45c;--gold2:#e8cf8f;--cream:#f7f0e3;--cream2:#efe4cf;
+--ink:#14291f;--mut:#6a6455;--line:#e2d5bd;--tg:#c9a45c;--th:#0f3f2a;--ig:#b3202b;--plan:#d9cdb5}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 80% at 70% 0%,#165a3c 0%,var(--bg) 45%,var(--bg2) 100%) fixed;color:var(--cream);font:15px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:700;letter-spacing:-.01em;margin:0;line-height:1.08}
+h1{font-size:clamp(38px,5vw,60px);color:var(--cream)}
+h2{font-size:23px;color:var(--ink)}
+a{color:inherit}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh;position:relative}
+.side{background:linear-gradient(180deg,#a3182a,var(--red) 40%,#5e0d15);color:var(--cream);padding:30px 18px;display:flex;flex-direction:column;gap:22px;box-shadow:inset -1px 0 0 rgba(232,207,143,.35)}
+.brand{font-family:"Playfair Display",serif;font-style:italic;font-size:32px;line-height:1}
+.brand small{display:block;font:600 11px Montserrat,sans-serif;letter-spacing:.08em;color:var(--gold2);margin-top:8px}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav b{font-size:12px;color:var(--gold2);font-weight:600;margin:14px 10px 4px}
+.nav a{padding:9px 10px;border-radius:8px;text-decoration:none;font-size:14px}
+.nav a.on{background:rgba(247,240,227,.16);font-weight:600}
+.nav a:hover{background:rgba(247,240,227,.1)}
+.handle{margin-top:auto;font:600 22px Caveat,cursive;color:var(--gold2)}
+.side .note{font-size:12px;opacity:.8}
+main{padding-block:0 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px));max-width:1260px;position:relative;z-index:2}
+.hero{position:relative;padding-top:150px;padding-bottom:6px}
+.garland{position:absolute;left:calc(-1*max(4vw,16px));right:calc(-1*max(4vw,16px));top:0;height:170px;pointer-events:none}
+.garland svg{width:100%;height:100%;display:block}
+.swing{transform-box:fill-box;transform-origin:50% 0;animation:sw 4s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.tag{font:600 12px Montserrat,sans-serif;letter-spacing:.06em;color:var(--gold)}
+.sub{color:var(--cream2);opacity:.85;margin-top:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 18px}
+.chip{border:1px solid rgba(232,207,143,.5);background:rgba(10,45,30,.55);color:var(--cream);border-radius:999px;padding:8px 15px;font:500 14px Montserrat,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:7px;min-height:38px}
+.chip i{width:10px;height:10px;border-radius:50%;display:inline-block;box-shadow:0 0 0 1.5px var(--cream)}
+.chip.on{background:var(--gold);color:var(--ink);border-color:var(--gold)}
+.chip:hover{border-color:var(--gold2)}
+.card,.inbox,.kpi{background:var(--cream);color:var(--ink);border-radius:16px}
+.card{padding:20px;position:relative}
+.card h2+p{margin:4px 0 14px;color:var(--mut);font-size:14px}
+.inbox{padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;background:linear-gradient(135deg,var(--cream),#f3e3c0);border:1px solid var(--gold)}
+.inbox p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.inbox form{display:flex;gap:8px}
+.inbox input{flex:1;font:16px Montserrat,sans-serif;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fffaf1;color:var(--ink)}
+.btn{background:var(--red2);color:var(--cream);border:0;border-radius:10px;padding:10px 18px;font:600 14px Montserrat,sans-serif;cursor:pointer;min-height:44px;white-space:nowrap}
+.btn:hover{background:var(--red)}
+.ideas{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.ideas li{background:#fffaf1;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-size:13px;display:flex;gap:8px;align-items:center}
+.ideas button{border:0;background:none;color:var(--mut);cursor:pointer;font-size:15px;padding:0 2px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:12px;margin:16px 0}
+.kpi{padding:15px 16px;border-top:4px solid var(--gold)}
+.kpi.r{background:var(--red2);color:var(--cream);border-top-color:var(--gold2)}
+.kpi span{font-size:13px;color:var(--mut)}.kpi.r span,.kpi.r em{color:var(--cream2)}
+.kpi b{display:block;font:700 34px/1.1 "Playfair Display",serif;font-style:italic;margin:4px 0 2px;white-space:nowrap}
+.kpi em{font-style:normal;font-size:13px;font-weight:600}
+.up{color:#1d7a4c}.dn{color:var(--red2)}.mut{color:var(--mut)}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.mult{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mult.one{grid-template-columns:minmax(0,1fr)}
+.m h3{margin:0 0 2px;font-size:14px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.m h3 i{width:10px;height:10px;border-radius:50%}
+.m .unit{font-size:12px;color:var(--mut)}
+.bars{display:flex;align-items:flex-end;gap:6px;height:130px;margin-top:10px;border-bottom:1px solid var(--line)}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:3px}
+.bar u{text-decoration:none;font-size:13px;font-weight:700}
+.bar s{display:block;width:100%;max-width:40px;border-radius:6px 6px 0 0;text-decoration:none;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes grow{from{transform:scaleY(0)}}
+.lbl{display:flex;gap:6px}.lbl span{flex:1;text-align:center;font-size:12px;color:var(--mut);padding-top:4px}
+.stack{display:flex;align-items:flex-end;gap:10px;height:190px;border-bottom:1px solid var(--line)}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.col>u{text-decoration:none;font-weight:700;font-size:13px;margin-bottom:4px}
+.col div{width:100%;max-width:58px;display:flex;flex-direction:column-reverse;border-radius:7px 7px 0 0;overflow:hidden;transform-origin:bottom;animation:grow .9s cubic-bezier(.2,.8,.2,1) both}
+.col div s{display:block;text-decoration:none}
+.col.now div{box-shadow:0 0 0 2px var(--cream),0 0 0 4px var(--gold)}
+.col.plan div{background:repeating-linear-gradient(45deg,var(--plan) 0 6px,#e9dfca 6px 12px)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--red2)}
+.list .t{font-weight:600}.list .t small{display:block;color:var(--mut);font-weight:400;font-size:13px}
+.list .t a{text-decoration:none}.list .t a:hover{text-decoration:underline}
+.when{font-size:12px;white-space:nowrap;color:var(--mut)}
+.when.done{color:#1d7a4c;font-weight:700}
+.num{font:700 19px "Playfair Display",serif;font-style:italic;white-space:nowrap}
+.num small{font:12px Montserrat,sans-serif;color:var(--mut)}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:5px;box-shadow:inset -2px -2px 0 rgba(0,0,0,.18)}
+.find{margin:0;padding-left:22px}.find li{margin:7px 0}
+.find li::marker{color:var(--red2);font-weight:700}
+.foot{color:var(--cream2);opacity:.75;font-size:13px;margin-top:22px}
+.mt{margin-top:16px}
+.calwrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+.calhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.calkey{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--mut);margin:6px 0 12px}
+.calkey span{display:inline-flex;align-items:center;gap:5px}
+.wd,.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wd span{font-size:12px;color:var(--mut);text-align:center;font-weight:600}
+.cal{margin-top:6px}
+.day{background:#fffaf1;border:1px solid var(--line);border-radius:10px;padding:7px 7px 8px;min-height:92px;display:flex;flex-direction:column;gap:4px;text-align:left;font:inherit;color:inherit;cursor:pointer;position:relative}
+.day:hover{border-color:var(--gold)}
+.day.off{background:transparent;border-style:dashed;cursor:default;opacity:.45}
+.day.pub{background:#eef4ee}
+.day.today{border:2px solid var(--red2)}
+.day.sel{box-shadow:0 0 0 3px var(--gold)}
+.day b{font:700 17px/1 "Playfair Display",serif;font-style:italic}
+.day.today b::after{content:" сьогодні";font:600 10px Montserrat,sans-serif;font-style:normal;color:var(--red2);vertical-align:2px}
+.day em{font-style:normal;font-size:11px;line-height:1.25;hyphens:auto;-webkit-hyphens:auto;color:var(--ink);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pips{display:flex;gap:3px;margin-top:auto}
+.pip{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--mut)}
+.pip.ok{background:#1d7a4c;border-color:#1d7a4c}.pip.pl{background:var(--gold);border-color:var(--gold)}.pip.ap{background:#e07a1f;border-color:#e07a1f}.pip.no{opacity:.35}
+.det h2{font-size:26px}
+.det .meta{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 14px}
+.badge{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--cream2)}
+.badge.ok{background:#1d7a4c;color:#fff}.badge.pl{background:var(--gold);color:var(--ink)}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:6px}
+.tabs button{border:0;background:none;font:600 12.5px Montserrat,sans-serif;padding:8px 7px;color:var(--mut);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;min-height:40px}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--red2)}
+.tabs button small{font-weight:500;margin-left:3px}
+.ck{width:20px;height:20px;border-radius:50%;border:2px solid var(--gold);margin-top:2px;display:grid;place-items:center;font-size:12px;color:#fff}
+.ck.y{background:#1d7a4c;border-color:#1d7a4c}
+.det .empty{color:var(--mut);font-size:14px;padding:12px 0}
+.det .open{display:inline-block;margin-top:12px;font-weight:600;font-size:14px;color:var(--red2)}
+@media(max-width:1100px){.calwrap{grid-template-columns:1fr}}
+@media(max-width:560px){.day{min-height:64px;padding:5px}.day em{display:none}.wd,.cal{gap:4px}.day b{font-size:15px}.day.today b::after{content:""}}
+@media(max-width:900px){.app{grid-template-columns:1fr}.side{flex-direction:row;align-items:center;padding:14px max(4vw,16px);gap:14px;flex-wrap:wrap}.nav{flex-direction:row;flex-wrap:wrap}.nav b,.side .note,.handle{display:none}.brand{font-size:26px}.brand small{display:none}.grid{grid-template-columns:1fr}.hero{padding-top:120px}.garland{height:130px}}
+@media(max-width:560px){.mult{grid-template-columns:1fr}.bars{height:90px}.nav a{padding:6px 8px;font-size:13px}.inbox form{flex-direction:column}}
+@media(prefers-reduced-motion:reduce){.swing,.bar s,.col div{animation:none}#snow{display:none}}
+</style>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="app">
+<aside class="side">
+  <div class="brand">Студія<small>ІРИНА ARTCOACH · КОНТЕНТ</small></div>
+  <nav class="nav">
+    <a class="on" href="#">Огляд</a>
+    <a href="#calendar">Календар</a>
+    <b>План</b><a href="https://app.notion.com/p/4287945669cb812e9e2ae6d12e6c422e">Розкладка в Notion ↗</a>
+    <b>Вимірювати</b><a href="https://app.notion.com/p/42e7945669cb81718bc3f2839402a964">Аналітика ↗</a>
+  </nav>
+  <div class="handle">@irina_artcouch_psy</div>
+  <div class="note">Тексти й затвердження — у Notion. Тут вітрина.</div>
+</aside>
+
+<main>
+  <header class="hero">
+    <div class="garland" id="garland"></div>
+    <div class="tag">#ДОЧОРТАПРАВИЛА · ГРУДЕНЬ</div>
+    <h1>Огляд тижня</h1>
+    <div class="sub">Неділя, 6 грудня · цифри зібрано сьогодні вдень</div>
+  </header>
+
+  <div class="chips" id="chips">
+    <button class="chip on" data-n="all">Усі мережі</button>
+    <button class="chip" data-n="tg"><i style="background:var(--tg)"></i>Telegram</button>
+    <button class="chip" data-n="th"><i style="background:var(--th)"></i>Threads</button>
+    <button class="chip" data-n="ig"><i style="background:var(--ig)"></i>Instagram</button>
+  </div>
+
+  <section class="inbox">
+    <div><h2>Вхід</h2><p>Що спало на думку — кидай сюди. Потім разом розберемо в план.</p></div>
+    <form id="f"><input id="idea" placeholder="Ідея поста, фраза, тема…" autocomplete="off"><button class="btn">+ Скинути</button></form>
+    <ul class="ideas" id="ideas"></ul>
+  </section>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="calwrap" id="calendar" lang="uk">
+    <section class="card">
+      <div class="calhead"><h2>Розкладка по днях</h2><span class="mut" style="font-size:13px">28 листопада – 13 грудня</span></div>
+      <div class="calkey"><span><i class="pip ok"></i>опубліковано</span><span><i class="pip pl"></i>заплановано</span><span><i class="pip ap"></i>на затвердженні</span><span><i class="pip"></i>нічого</span><span class="mut">кружечки по порядку: TG · Threads · Insta · TikTok · YouTube</span></div>
+      <div class="wd"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Нд</span></div>
+      <div class="cal" id="cal"></div>
+    </section>
+    <section class="card det" id="det"></section>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>Threads росте, Telegram просів</h2>
+      <p>Середні перегляди одного поста по тижнях. В Instagram — лайки: перегляди Meta поки не віддає.</p>
+      <div class="mult" id="mult"></div>
+    </section>
+    <section class="card">
+      <h2>Дописи по тижнях</h2>
+      <p>Скільки вийшло і скільки заплановано на наступний тиждень.</p>
+      <div class="stack" id="stack"></div>
+      <div class="lbl" id="stackLbl"></div>
+      <div class="legend"><span><i style="background:var(--tg)"></i>Telegram</span><span><i style="background:var(--th)"></i>Threads</span><span><i style="background:var(--ig)"></i>Instagram</span><span><i style="background:var(--plan)"></i>заплановано</span></div>
+    </section>
+  </div>
+
+  <div class="grid mt">
+    <section class="card">
+      <h2>Сьогодні й завтра</h2>
+      <p>Що ще вийде. Галочки — для тебе, на публікацію не впливають.</p>
+      <ul class="list" id="today"></ul>
+    </section>
+    <section class="card">
+      <h2>Що зайшло цього тижня</h2>
+      <p>Найсильніший пост у кожній мережі, 30.11–06.12.</p>
+      <ul class="list" id="tops"></ul>
+    </section>
+  </div>
+
+  <section class="card mt">
+    <h2>Висновки тижня</h2>
+    <ol class="find">
+      <li><b>Threads</b> — ранки 8:00 і 10:30 найсильніші. Пости з посиланням на Telegram найслабші: краще лінк у перший коментар.</li>
+      <li><b>Telegram</b> — перегляди впали з ~29 до ~16 на пост, коли постів стало багато. Новий формат (4 на день) перевіримо 13.12.</li>
+      <li><b>Instagram</b> — ранкові каруселі 8–13 лайків, вечірні казки 2–3. Більше Reels з тобою в кадрі.</li>
+    </ol>
+  </section>
+
+  <p class="foot">Чернетка вітрини. Цифри з Telegram, Threads та Instagram станом на 06.12; оновлюю щонеділі разом з аналізом. Ідеї з «Входу» поки зберігаються лише в цьому браузері.</p>
+</main>
+</div>
+
+<script>
+{
+const NET={tg:{n:'Telegram',c:'var(--tg)'},th:{n:'Threads',c:'var(--th)'},ig:{n:'Instagram',c:'var(--ig)'}};
+const FOL={tg:[124,-1],th:[358,null],ig:[1483,null]};
+const WEEKS=['16.11','23.11','30.11','07.12'];
+const REACH={tg:{u:'переглядів',v:[null,29,16]},th:{u:'переглядів',v:[null,48,52]},ig:{u:'лайків',v:[11,11.3,7.2]}};
+const POSTS={tg:[0,6,31,null],th:[0,7,33,null],ig:[1,3,14,null]};
+const PLAN={tg:28,th:42,ig:0};
+const TODAY=[
+ {d:true,t:'Продукт: «Ваші карти можуть жити онлайн»',n:'tg',w:'сьогодні 17:00',s:'вийшло'},
+ {t:'Неділя ввечері — окремий жанр тривоги',n:'th',w:'сьогодні 18:00'},
+ {t:'Казка: «Віддала голос, аби полюбили?»',n:'tg',w:'сьогодні 20:00'},
+ {t:'Спляча красуня: від чого тебе «вберегли»?',n:'ig',w:'сьогодні 20:00'},
+ {t:'Анонс казки про Русалоньку',n:'th',w:'сьогодні 20:30'},
+ {t:'Психологам і авторам: ваш продукт — в онлайн',n:'tg',w:'завтра 11:00'},
+ {t:'Практика на 2 хвилини: додай «поки»',n:'tg',w:'завтра 13:00'},
+ {t:'Слово «поки»',n:'tg',w:'завтра 20:00'}];
+const TOPS=[
+ {n:'th',t:'Знаєш, що найдовше живе в пам\'яті? Не дипломи…',w:'05.12 · 8:00',v:'284',u:'перегл. · 18 ♥',h:'https://www.threads.com/@irina_artcouch_psy/post/DgjlauwDq42'},
+ {n:'ig',t:'Доброго ранку. Дивись на картинку й не кажи, що не впізнала себе',w:'03.12 · карусель',v:'13',u:'♥',h:'https://www.instagram.com/p/DgeYph5HLSP/'},
+ {n:'tg',t:'Я зробила погано чи я погана?',w:'30.11 · 13:00',v:'29',u:'перегл.',h:'https://t.me/psy_mak_infa/1026'}];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let sel='all';
+const on=n=>sel==='all'||sel===n;
+
+/* garland: tinsel rope + baubles, drawn to real width */
+const g=document.getElementById('garland');
+function garland(){
+  const W=g.clientWidth,H=g.clientHeight,n=Math.max(5,Math.round(W/120));
+  const sag=y=>18+Math.sin(y*Math.PI)*26;
+  let rope='M0 '+sag(0);for(let i=1;i<=40;i++){const x=i/40;rope+=` L${x*W} ${sag((x*n)%1)}`}
+  const cols=['#b3202b','#c9a45c','#8e1520','#e8cf8f','#165a3c'];
+  let tin='';let s=7;const r=()=>(s=s*16807%2147483647)/2147483647;
+  for(let i=0;i<160;i++){const x=r()*W,y=sag((x/W*n)%1)+(r()-.5)*10;tin+=`<line x1="${x}" y1="${y}" x2="${x+(r()-.5)*8}" y2="${y+4+r()*7}" stroke="${r()>.5?'#e8cf8f':'#c9a45c'}" stroke-width="1.4" stroke-linecap="round"/>`}
+  let balls='';
+  for(let i=0;i<n;i++){
+    const x=(i+.5)/n*W,top=sag(.5)+2,len=30+((i*37)%5)*14,R=16+((i*13)%3)*5,c=cols[i%cols.length];
+    balls+=`<g class="swing" style="animation-delay:${-(i*0.7)}s;animation-duration:${3.4+(i%3)*.7}s">
+      <line x1="${x}" y1="${top}" x2="${x}" y2="${top+len}" stroke="#e8cf8f" stroke-width="1.2"/>
+      <rect x="${x-5}" y="${top+len-2}" width="10" height="7" rx="2" fill="#c9a45c"/>
+      <circle cx="${x}" cy="${top+len+5+R}" r="${R}" fill="${c}"/>
+      <path d="M${x-R} ${top+len+5+R} A${R} ${R*.38} 0 0 0 ${x+R} ${top+len+5+R}" fill="none" stroke="rgba(247,240,227,.45)" stroke-width="1.5" stroke-dasharray="2 4"/>
+      <ellipse cx="${x-R*.35}" cy="${top+len+5+R*.6}" rx="${R*.28}" ry="${R*.18}" fill="rgba(255,255,255,.55)" transform="rotate(-30 ${x-R*.35} ${top+len+5+R*.6})"/>
+      <circle cx="${x+R*.3}" cy="${top+len+5+R*1.35}" r="${R*.12}" fill="rgba(255,240,200,.5)"/></g>`;
+  }
+  g.innerHTML=`<svg viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${rope}" fill="none" stroke="#c9a45c" stroke-width="3"/>${tin}${balls}</svg>`;
+}
+const gro=new ResizeObserver(garland);gro.observe(g);
+
+/* falling gold glitter + rising little baubles */
+const cv=document.getElementById('snow'),cx=cv.getContext('2d');
+let P=[],B=[],w=0,h=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*d;cv.height=h*d;cx.setTransform(d,0,0,d,0,0);
+  P=Array.from({length:Math.round(w*h/9000)},()=>({x:Math.random()*w,y:Math.random()*h,r:.6+Math.random()*1.8,v:.25+Math.random()*.7,p:Math.random()*6}));
+  B=Array.from({length:Math.max(3,Math.round(w/320))},()=>nb(true));}
+function nb(any){return{x:Math.random()*w,y:any?Math.random()*h:h+40,r:7+Math.random()*9,v:.25+Math.random()*.35,p:Math.random()*6,c:['#b3202b','#c9a45c','#e8cf8f'][Math.floor(Math.random()*3)]}}
+let t=0;
+function frame(){
+  t+=.016;cx.clearRect(0,0,w,h);
+  for(const q of P){q.y+=q.v;q.x+=Math.sin(t+q.p)*.3;if(q.y>h+4){q.y=-4;q.x=Math.random()*w}
+    const a=.45+.55*Math.abs(Math.sin(t*2+q.p));cx.fillStyle=`rgba(232,207,143,${a})`;
+    if(q.r>1.9){cx.save();cx.translate(q.x,q.y);cx.rotate(t+q.p);cx.fillRect(-q.r*1.6,-.6,q.r*3.2,1.2);cx.fillRect(-.6,-q.r*1.6,1.2,q.r*3.2);cx.restore()}
+    else{cx.beginPath();cx.arc(q.x,q.y,q.r,0,7);cx.fill()}}
+  for(let i=0;i<B.length;i++){const b=B[i];b.y-=b.v;b.x+=Math.sin(t*.8+b.p)*.4;if(b.y<-40)B[i]=nb(false);
+    cx.globalAlpha=.55;cx.strokeStyle='rgba(232,207,143,.7)';cx.beginPath();cx.moveTo(b.x,b.y+b.r);cx.quadraticCurveTo(b.x+4*Math.sin(t+b.p),b.y+b.r+12,b.x,b.y+b.r+22);cx.stroke();
+    cx.fillStyle=b.c;cx.beginPath();cx.ellipse(b.x,b.y,b.r*.85,b.r,0,0,7);cx.fill();
+    cx.fillStyle='rgba(255,255,255,.5)';cx.beginPath();cx.ellipse(b.x-b.r*.3,b.y-b.r*.35,b.r*.2,b.r*.3,-.5,0,7);cx.fill();cx.globalAlpha=1}
+  requestAnimationFrame(frame);
+}
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){size();addEventListener('resize',size);frame()}
+
+function kpis(){
+  const nets=Object.keys(NET).filter(on);
+  const pub=nets.reduce((a,n)=>a+POSTS[n][2],0),plan=nets.reduce((a,n)=>a+PLAN[n],0);
+  let h=nets.map(n=>{const [f,d]=FOL[n];return `<div class="kpi"><span>Підписники · ${NET[n].n}</span><b>${f.toLocaleString('uk-UA')}</b><em class="${d<0?'dn':'mut'}">${d==null?'перший зріз':(d>0?'+':'')+d+' за тиждень'}</em></div>`}).join('');
+  h+=`<div class="kpi"><span>Вийшло цього тижня</span><b>${pub}</b><em class="mut">дописів</em></div>`;
+  h+=`<div class="kpi r"><span>Заплановано 07–13.12</span><b>${plan||'—'}</b><em>${sel==='ig'?'план у сесії Instagram':'Telegram + Threads'}</em></div>`;
+  document.getElementById('kpis').innerHTML=h;
+}
+function mult(){
+  const nets=Object.keys(NET).filter(on),el=document.getElementById('mult');
+  el.classList.toggle('one',nets.length===1);
+  el.innerHTML=nets.map(n=>{
+    const r=REACH[n],max=Math.max(...r.v.filter(x=>x!=null)),ch=Math.round((r.v[2]-r.v[1])/r.v[1]*100);
+    return `<div class="m"><h3><i style="background:${NET[n].c}"></i>${NET[n].n} <span class="${ch>=0?'up':'dn'}">${ch>=0?'+':''}${ch}%</span></h3><div class="unit">сер. ${r.u} на пост</div>
+    <div class="bars">${r.v.map((v,i)=>`<div class="bar"><u>${v??'—'}</u><s style="height:${v?Math.max(4,v/max*80):0}%;background:${NET[n].c};opacity:${i===2?1:.38};animation-delay:${i*.12}s"></s></div>`).join('')}</div>
+    <div class="lbl">${WEEKS.slice(0,3).map(w=>`<span>${w}</span>`).join('')}</div></div>`}).join('');
+}
+function stack(){
+  const nets=Object.keys(NET).filter(on);
+  const tot=WEEKS.map((w,i)=>i===3?nets.reduce((a,n)=>a+PLAN[n],0):nets.reduce((a,n)=>a+(POSTS[n][i]||0),0));
+  const max=Math.max(...tot,1);
+  document.getElementById('stack').innerHTML=WEEKS.map((w,i)=>{
+    const segs=i===3?`<s style="height:${tot[i]/max*160}px"></s>`:nets.map(n=>`<s style="height:${(POSTS[n][i]||0)/max*160}px;background:${NET[n].c}"></s>`).join('');
+    return `<div class="col${i===2?' now':''}${i===3?' plan':''}"><u>${tot[i]||'—'}</u><div style="animation-delay:${i*.1}s">${segs}</div></div>`}).join('');
+  document.getElementById('stackLbl').innerHTML=WEEKS.map(w=>`<span>${w}</span>`).join('');
+}
+function today(){
+  let done={};try{done=JSON.parse(localStorage.getItem('studio-done')||'{}')}catch(e){}
+  document.getElementById('today').innerHTML=TODAY.filter(x=>on(x.n)).map(x=>{const k=x.w+x.t,c=x.d||done[k];
+    return `<li><input type="checkbox" data-k="${esc(k)}" ${c?'checked':''} aria-label="зроблено"><div class="t">${esc(x.t)}<small>${NET[x.n].n}</small></div><span class="when ${x.s?'done':''}">${esc(x.s||x.w)}</span></li>`}).join('')||'<li><span></span><div class="mut">Нічого не заплановано.</div></li>';
+  document.querySelectorAll('#today input').forEach(el=>el.onchange=()=>{done[el.dataset.k]=el.checked;try{localStorage.setItem('studio-done',JSON.stringify(done))}catch(e){}});
+}
+function tops(){
+  document.getElementById('tops').innerHTML=TOPS.filter(x=>on(x.n)).map(x=>`<li><i class="dot" style="background:${NET[x.n].c}"></i><div class="t"><a href="${x.h}">${esc(x.t)}</a><small>${NET[x.n].n} · ${x.w}</small></div><span class="num">${x.v} <small>${x.u}</small></span></li>`).join('');
+}
+function ideas(){
+  let a=[];try{a=JSON.parse(localStorage.getItem('studio-ideas')||'[]')}catch(e){}
+  const ul=document.getElementById('ideas');
+  ul.innerHTML=a.map((t,i)=>`<li>${esc(t)}<button data-i="${i}" aria-label="прибрати">×</button></li>`).join('');
+  ul.querySelectorAll('button').forEach(b=>b.onclick=()=>{a.splice(+b.dataset.i,1);save(a)});
+  return a;
+}
+function save(a){try{localStorage.setItem('studio-ideas',JSON.stringify(a))}catch(e){}ideas()}
+document.getElementById('f').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('idea').value.trim();if(!v)return;const a=ideas();a.unshift(v);save(a);document.getElementById('idea').value=''});
+const DAYS=[{"d": "2026-11-28", "t": "Стрес живе в тілі", "s": "Опубліковано", "st": "✅✅⚪⚪⚪", "u": "4287945669cb816ead98c439b716fad2"}, {"d": "2026-11-29", "t": "Страх і перший крок", "s": "Опубліковано", "st": "✅✅⚪⚪⚪", "u": "4287945669cb81c3bec1c00e675a8287"}, {"d": "2026-11-30", "t": "Вразливість — це сміливість", "s": "Опубліковано", "st": "✅✅✅⚪⚪", "u": "4287945669cb81418752e6ac5892a49c"}, {"d": "2026-12-01", "t": "Мови любові", "s": "Опубліковано", "st": "✅✅✅⚪⚪", "u": "4287945669cb8128b37ff8cceb8f3945"}, {"d": "2026-12-02", "t": "Я достатня — вже зараз", "s": "Опубліковано", "st": "✅✅✅⚪⚪", "u": "4287945669cb81e6815ad8e1021ae806"}, {"d": "2026-12-03", "t": "Бути тут і зараз", "s": "Опубліковано", "st": "✅✅✅⚪⚪", "u": "4287945669cb81a3997ecbae80075765"}, {"d": "2026-12-04", "t": "Прогулянка і підсумок тижня", "s": "Опубліковано", "st": "✅✅✅🕐⚪", "u": "4287945669cb81fe99f6e1574296352c"}, {"d": "2026-12-05", "t": "Маленькі радості й пам'ять", "s": "Опубліковано", "st": "✅✅✅🕐⚪", "u": "4287945669cb81f9b7acd64a68dc759c"}, {"d": "2026-12-06", "t": "Неділя без «треба»", "s": "Затверджено", "st": "🕐🕐🕐🕐⚪", "u": "4287945669cb817d8654f9cfabf7c648"}, {"d": "2026-12-07", "t": "Я поки не вмію", "s": "Затверджено", "st": "🕐🕐🕐🕐⚪", "u": "4287945669cb812aaf3ae3c1e3794439"}, {"d": "2026-12-08", "t": "Впевненість ≠ правда", "s": "Затверджено", "st": "🕐🕐🕐⚪⚪", "u": "4287945669cb8111a0b2f07da57bc734"}, {"d": "2026-12-09", "t": "Для чого?", "s": "Затверджено", "st": "🕐🕐🕐⚪⚪", "u": "4287945669cb81e7a9dcddf2730e1204"}, {"d": "2026-12-10", "t": "Потік", "s": "Затверджено", "st": "🕐🕐🕐⚪⚪", "u": "4287945669cb815a89fef57cc225a942"}, {"d": "2026-12-11", "t": "Розбери свій рюкзак", "s": "Затверджено", "st": "🕐🕐🕐⚪⚪", "u": "4287945669cb817199d4eb0711004210"}, {"d": "2026-12-12", "t": "Жити простіше", "s": "Затверджено", "st": "🕐🕐🕐⚪⚪", "u": "4287945669cb812ebb4de45501e7c60a"}, {"d": "2026-12-13", "t": "Підсумок двох тижнів", "s": "Затверджено", "st": "🕐🕐⚪⚪⚪", "u": "4287945669cb812b9d90ebbf9ad9aa00"}];
+const PUB={"2026-11-28": [{"n": "tg", "w": "", "t": "Тестовий пост: «з'явилася помічниця», питання до читачів", "h": "https://t.me/psy_mak_infa/1013"}, {"n": "tg", "w": "", "t": "Ранок (тест-день): Нагоскі «Проблему вирішила, а сил — нуль?» + картинка", "h": "https://t.me/psy_mak_infa/1014"}, {"n": "th", "w": "", "t": "Тест: ранковий текст Нагоскі (без картинки)", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgSW8K0lkbW"}, {"n": "tg", "w": "", "t": "Вечір (тест-день): «Закрий день тілом» + картинка №57 (фото 1015, текст 1016)", "h": "https://t.me/psy_mak_infa/1016"}, {"n": "th", "w": "", "t": "Вечір: «Закрий день тілом», ланцюжок + посилання на канал", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgS2ZTmiYSt"}], "2026-11-29": [{"n": "tg", "w": "", "t": "Ранок: Джефферс «Впевненість після кроку» + картинка №94", "h": "https://t.me/psy_mak_infa/1017"}, {"n": "th", "w": "", "t": "Ранок: Джефферс (текст)", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgUML4Okagf"}, {"n": "tg", "w": "", "t": "Позапланово: карусель «Я це зробила» — електронні колоди МАК (4 фото)", "h": "https://t.me/psy_mak_infa/1018"}, {"n": "th", "w": "", "t": "Позапланово: карусель «Я це зробила» (4 фото) + ланцюжок", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgUZ9rKFhvn"}, {"n": "tg", "w": "", "t": "Обід: опитування «Чого ти зараз боїшся найбільше?»", "h": "https://t.me/psy_mak_infa/1022"}, {"n": "th", "w": "", "t": "Обід: питання про страхи (відповідь цифрою в коментарях)", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgUrJtdltda"}, {"n": "tg", "w": "", "t": "Вечір: техніка «А що найгірше?» + картинка №115 (фото 1023, текст 1024)", "h": "https://t.me/psy_mak_infa/1024"}, {"n": "th", "w": "", "t": "Вечір: «А що найгірше?» з картинкою, ланцюжок + посилання на канал", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgVbPzulX4w"}], "2026-11-30": [{"n": "tg", "w": "", "t": "Ранок (о 9:12, після погодження): Браун «Вразливість — міра сміливості» + №111", "h": "https://t.me/psy_mak_infa/1025"}, {"n": "th", "w": "", "t": "Ранок: Браун, з картинкою", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgW1rcVlsNh"}, {"n": "tg", "w": "", "t": "День: Браун «Я зробила погано чи я погана?» + №123 (опубліковано за розкладом в іншій сесії; message_id не збе", "h": "https://t.me/psy_mak_infa"}, {"n": "th", "w": "", "t": "День: «Я зробила погано чи я погана?»", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgXP62doDrn"}, {"n": "tg", "w": "", "t": "Вечір: Браун «Мої обладунки» + №82 (опубліковано за розкладом в іншій сесії; message_id не збережено)", "h": "https://t.me/psy_mak_infa"}, {"n": "th", "w": "", "t": "Вечір: «Мої обладунки», ланцюжок + посилання на канал", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgX_-Pxib6m"}], "2026-12-01": [{"n": "tg", "w": "", "t": "Ранок: Чепмен «Мене не люблять → люблять іншою мовою» + №71", "h": "https://t.me/psy_mak_infa/1029"}, {"n": "th", "w": "", "t": "Ранок: Чепмен, з картинкою", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgZVvO8FowY"}, {"n": "tg", "w": "", "t": "День: тест «Яка твоя мова любові?»", "h": "https://t.me/psy_mak_infa/1037"}, {"n": "th", "w": "", "t": "День: тест «Яка твоя мова любові?» (ланцюжок)", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgZ0mIroTZD"}, {"n": "tg", "w": "", "t": "Вечір: техніка «Наповни свою посудину сама» + №34 (фото 1039, текст 1040)", "h": "https://t.me/psy_mak_infa/1040"}, {"n": "th", "w": "", "t": "Вечір: «Наповни свою посудину сама», ланцюжок + посилання на канал", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgakpnSlbBp"}], "2026-12-02": [{"n": "tg", "w": "", "t": "Ранок: Браун «Я достатня — вже зараз» + №27", "h": "https://t.me/psy_mak_infa/1041"}, {"n": "th", "w": "", "t": "Ранок: Браун, з картинкою", "h": "https://www.threads.com/@irina_artcouch_psy/post/Dgb6jZiEYxP"}, {"n": "tg", "w": "", "t": "День: опитування «Що ти собі кажеш, коли помиляєшся?»", "h": "https://t.me/psy_mak_infa/1042"}, {"n": "th", "w": "", "t": "День: питання «Що ти собі кажеш, коли помиляєшся?» (цифрою в коментарях)", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgcZchIoNQO"}, {"n": "tg", "w": "", "t": "Вечір: техніка «Що я скажу собі з добротою?» + №33 (фото 1043, текст 1044)", "h": "https://t.me/psy_mak_infa/1044"}, {"n": "th", "w": "", "t": "Вечір: «Що я скажу собі з добротою?», ланцюжок + посилання на канал", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgdJc_Xoyeb"}], "2026-12-03": [{"n": "tg", "w": "", "t": "Ранок (із запізненням, після підтвердження): Тіт Нат Хан «Мити посуд, щоб мити посуд» + №110", "h": "https://t.me/psy_mak_infa/1045"}, {"n": "th", "w": "", "t": "Ранок: Тіт Нат Хан, з картинкою", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgfeVmEkdNs"}, {"n": "tg", "w": "", "t": "День (із запізненням): закулісся «Як народжується колода», карусель 9 фото", "h": "https://t.me/psy_mak_infa/1046"}, {"n": "th", "w": "", "t": "День: закулісся, карусель 9 фото", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgfecyCEf3u"}, {"n": "tg", "w": "", "t": "Вечір: практика «Три вдихи перед відповіддю» + №17 (фото 1055, текст 1056)", "h": "https://t.me/psy_mak_infa/1056"}, {"n": "th", "w": "", "t": "Вечір: «Три вдихи перед відповіддю», ланцюжок + посилання (останній дубль Telegram)", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgfuT2UlRRT"}], "2026-12-04": [{"n": "tg", "w": "", "t": "Ранок (із запізненням): Кагге «Експедиція починається біля дверей» + №18", "h": "https://t.me/psy_mak_infa/1057"}, {"n": "th", "w": "", "t": "Новий формат, слот 08:00 (вийшов із запізненням): «Кілька хвилин зранку»", "h": "https://www.threads.com/@irina_artcouch_psy/post/DghHNvclVH-"}, {"n": "th", "w": "", "t": "Слот 10:30: «Ти молодець. Без «але»»", "h": "https://www.threads.com/@irina_artcouch_psy/post/DghRxhrlWEQ"}, {"n": "th", "w": "", "t": "Слот 12:30: «Що тебе гріє цієї зими?»", "h": "https://www.threads.com/@irina_artcouch_psy/post/DghfidXFVyk"}, {"n": "tg", "w": "", "t": "День: опитування «Що тебе реально відновлює, коли сил нуль?»", "h": "https://t.me/psy_mak_infa/1058"}, {"n": "th", "w": "", "t": "Слот 15:00: «Яким тоном ти говориш із собою» + Instagram", "h": "https://www.threads.com/@irina_artcouch_psy/post/DghwshIlQwF"}, {"n": "th", "w": "", "t": "Слот 18:00: «Я вдома»", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgiFRTbEVoy"}, {"n": "tg", "w": "", "t": "Вечір: «Тиждень, який ми пройшли разом» + №45", "h": "https://t.me/psy_mak_infa/1059"}, {"n": "th", "w": "", "t": "Слот 20:30: «Вечір п'ятниці» + посилання на Telegram", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgiWd_VFrAl"}], "2026-12-05": [{"n": "th", "w": "", "t": "Слот 08:00: «Що найдовше живе в пам'яті»", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgjlauwDq42"}, {"n": "tg", "w": "", "t": "Ранок: «Маленькі радості й пам'ять» + №5", "h": "https://t.me/psy_mak_infa/1060"}, {"n": "th", "w": "", "t": "Слот 10:30: «Субота не мусить бути продуктивною»", "h": "https://www.threads.com/@irina_artcouch_psy/post/Dgj2mPzld3E"}, {"n": "th", "w": "", "t": "Слот 12:30: «Яка дрібничка з дитинства гріє»", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgkETmfm5Cg"}, {"n": "tg", "w": "", "t": "День: «Галерея, де висять твої спогади», карусель 6 фото", "h": "https://t.me/psy_mak_infa/1064"}, {"n": "th", "w": "", "t": "Слот 15:00: «Ти — не те, що про тебе думають» + Instagram", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgkVdTvIL6N"}, {"n": "tg", "w": "", "t": "📌 Закріплений «Почни тут» (сайти, продукти, кодові слова) — закріплює Ірина", "h": "https://t.me/psy_mak_infa/1071"}, {"n": "th", "w": "18:00", "t": "«Галерея спогадів» — зали спогадів", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgkqESXlewz"}, {"n": "tg", "w": "вечір", "t": "«Зал однієї радості» (картинка 67)", "h": "https://t.me/psy_mak_infa/1073"}, {"n": "th", "w": "20:30", "t": "Заведення на «Зал однієї радості» в Telegram", "h": "https://www.threads.com/@irina_artcouch_psy/post/Dgk7P6TIy-F"}], "2026-12-06": [{"n": "th", "w": "08:00", "t": "Вихідний без «треба»", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgmKOUCjv4H"}, {"n": "tg", "w": "ранок", "t": "«Вихідний, а ти все одно бігаєш?» (новий формат, картинка 22)", "h": "https://t.me/psy_mak_infa/1074"}, {"n": "th", "w": "10:30", "t": "Відпочинок — не нагорода", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgmbZYWldJ3"}, {"n": "th", "w": "12:30", "t": "Про що поговорити наступного тижня", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgmpJPXlv5y"}, {"n": "tg", "w": "день", "t": "Практика на каву «Одне «ні» на сьогодні»", "h": "https://t.me/psy_mak_infa/1075"}, {"n": "th", "w": "15:00", "t": "Остання думка перед сном", "h": "https://www.threads.com/@irina_artcouch_psy/post/Dgm6RU2nJNS"}, {"n": "tg", "w": "продукт 17:00", "t": "«Ваші карти можуть жити онлайн» (ПЛАТФОРМА)", "h": "https://t.me/psy_mak_infa/1076"}, {"n": "th", "w": "18:00", "t": "Неділя ввечері — жанр тривоги", "h": "https://www.threads.com/@irina_artcouch_psy/post/DgnO4y2G_4x"}]};
+const PLANP={"2026-12-06": [{"n": "tg", "w": "8:30", "t": "Вихідний, а ти все одно бігаєш?", "k": ""}, {"n": "tg", "w": "13:00", "t": "Одне «ні» на сьогодні", "k": ""}, {"n": "tg", "w": "17:00", "t": "Ваші карти можуть жити онлайн", "k": "продукт"}, {"n": "tg", "w": "20:00", "t": "Віддала голос, аби полюбили?", "k": "казка"}], "2026-12-07": [{"n": "tg", "w": "8:30", "t": "«Я не вмію» — скільки разів ти казала це собі за тиждень?", "k": ""}, {"n": "tg", "w": "11:00", "t": "Психологам і авторам: ваш продукт — в онлайн", "k": "продукт"}, {"n": "tg", "w": "13:00", "t": "Практика на 2 хвилини: додай «поки»", "k": ""}, {"n": "tg", "w": "20:00", "t": "Слово «поки»", "k": ""}], "2026-12-08": [{"n": "tg", "w": "8:30", "t": "«Я точно знаю, що вона на мене образилась».", "k": ""}, {"n": "tg", "w": "13:00", "t": "Задачка на каву (відповідай одразу, не рахуй!)", "k": ""}, {"n": "tg", "w": "17:00", "t": "Казки, які лікують", "k": "продукт"}, {"n": "tg", "w": "20:00", "t": "Дзеркальце, скажи… хто тут найкраща?", "k": "казка"}, {"n": "th", "w": "20:30", "t": "Мачуха з «Білосніжки» щоранку питала дзеркало: «Я ще найкраща?» І жодного разу не спитала: «Що мені сьогодні п", "k": "анонс казки"}], "2026-12-09": [{"n": "tg", "w": "8:30", "t": "Для чого ти сьогодні встала?", "k": ""}, {"n": "tg", "w": "11:00", "t": "Хочеш свою колоду, гру чи книгу?", "k": "продукт"}, {"n": "tg", "w": "13:00", "t": "Хвилинка на «для чого»", "k": ""}, {"n": "tg", "w": "20:00", "t": "Три «для чого»", "k": ""}], "2026-12-10": [{"n": "tg", "w": "8:30", "t": "Коли ти востаннє забула поїсти, бо так захопилась справою?", "k": ""}, {"n": "tg", "w": "13:00", "t": "Де твій потік?", "k": ""}, {"n": "tg", "w": "17:00", "t": "Поговорити про себе — це не слабкість", "k": "продукт"}, {"n": "tg", "w": "20:00", "t": "Пані Метелиця: золото чи смола?", "k": "казка"}, {"n": "th", "w": "20:30", "t": "Одна сестра повернулась у золоті, друга — у смолі. Хоча стрибнули в ту саму криницю.", "k": "анонс казки"}], "2026-12-11": [{"n": "tg", "w": "8:30", "t": "Скільки ти несеш на собі, чого давно не мусиш?", "k": ""}, {"n": "tg", "w": "11:00", "t": "«Галерея спогадів»: зали, куди хочеться повернутись", "k": "продукт"}, {"n": "tg", "w": "13:00", "t": "Що в твоєму рюкзаку?", "k": ""}, {"n": "tg", "w": "20:00", "t": "Розбери свій рюкзак", "k": ""}], "2026-12-12": [{"n": "tg", "w": "8:30", "t": "Чого у твоєму житті забагато?", "k": ""}, {"n": "tg", "w": "13:00", "t": "Одна річ, яку можна прибрати", "k": ""}, {"n": "tg", "w": "17:00", "t": "«Казкова подорож»: гра, де ти — героїня", "k": "продукт"}, {"n": "tg", "w": "20:00", "t": "А якщо ти — не гидке каченя?", "k": "казка"}, {"n": "th", "w": "20:30", "t": "Гидке каченя ніхто не перевиховав. Воно просто пережило свою зиму — і знайшло своє озеро.", "k": "анонс казки"}], "2026-12-13": [{"n": "tg", "w": "8:30", "t": "Що ти забрала собі з цих двох тижнів?", "k": ""}, {"n": "tg", "w": "11:00", "t": "Твоя колода — у телефоні клієнтки", "k": "продукт"}, {"n": "tg", "w": "13:00", "t": "Три слова про тебе", "k": ""}, {"n": "tg", "w": "20:00", "t": "Що далі", "k": ""}]};
+
+const NETS5=[['tg','Telegram'],['th','Threads'],['ig','Instagram'],['tt','TikTok'],['yt','YouTube']];
+const ST={'✅':['ok','опубліковано'],'🕐':['pl','заплановано'],'🟠':['ap','на затвердженні'],'⚪':['no','нічого']};
+const TH_SLOTS=['08:00','10:30','12:30','15:00','18:00','20:30'];
+const kyiv=()=>{const p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Kyiv',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());const o={};p.forEach(x=>o[x.type]=x.value);return{d:`${o.year}-${o.month}-${o.day}`,m:(+o.hour%24)*60+(+o.minute)}};
+const NOW=kyiv();
+let selDay=DAYS.some(x=>x.d===NOW.d)?NOW.d:DAYS[DAYS.length-1].d,selTab='tg';
+const stArr=s=>[...s].filter(c=>ST[c]);
+const fmt=d=>{const x=new Date(d+'T12:00:00');return x.toLocaleDateString('uk-UA',{weekday:'long',day:'numeric',month:'long'})};
+const mins=w=>{const m=/(\d{1,2}):(\d\d)/.exec(w||'');return m?+m[1]*60+ +m[2]:null};
+function itemsFor(d,n){
+  const pub=(PUB[d]||[]).filter(x=>x.n===n).map(x=>({...x,done:true}));
+  let plan=(PLANP[d]||[]).filter(x=>x.n===n);
+  if(n==='th'&&d>='2026-12-04'){const have=new Set(plan.map(x=>x.w));TH_SLOTS.forEach(s=>{if(!have.has(s))plan.push({n:'th',w:s,t:'Короткий пост без картинки — текст у Notion',k:''})})}
+  plan=plan.filter(p=>{const m=mins(p.w);if(d<NOW.d)return false;if(d>NOW.d)return true;if(m!=null&&m<=NOW.m)return false;return!pub.some(q=>q.w.includes(p.w))});
+  return pub.concat(plan.map(x=>({...x,done:false}))).sort((a,b)=>(mins(a.w)??(a.done?0:9e3))-(mins(b.w)??(b.done?0:9e3)));
+}
+function cal(){
+  const first=new Date(DAYS[0].d+'T12:00:00'),lead=(first.getDay()+6)%7;
+  let h='';for(let i=0;i<lead;i++)h+='<div class="day off"></div>';
+  h+=DAYS.map(x=>{const s=stArr(x.st),pub=s.slice(0,2).every(c=>c==='✅');
+    return `<button class="day${pub?' pub':''}${x.d===NOW.d?' today':''}${x.d===selDay?' sel':''}" data-d="${x.d}"><b>${+x.d.slice(8)}</b><em>${esc(x.t)}</em><span class="pips">${s.map(c=>`<i class="pip ${ST[c][0]}"></i>`).join('')}</span></button>`}).join('');
+  const el=document.getElementById('cal');el.innerHTML=h;
+  el.querySelectorAll('.day[data-d]').forEach(b=>b.onclick=()=>{selDay=b.dataset.d;cal();det()});
+}
+function det(){
+  const x=DAYS.find(y=>y.d===selDay),s=stArr(x.st);
+  const tabs=NETS5.map(([k,n],i)=>{const c=(k==='tt'||k==='yt')?0:itemsFor(x.d,k).length;return `<button data-t="${k}" class="${k===selTab?'on':''}">${n}<small>${ST[s[i]][0]==='ok'?'✓':c?c:''}</small></button>`}).join('');
+  let body;
+  if(selTab==='tt'||selTab==='yt'||selTab==='ig'){
+    const i=NETS5.findIndex(n=>n[0]===selTab),st=ST[s[i]];
+    body=`<div class="empty">${selTab==='yt'?'YouTube поки не плануємо — додамо поступово.':selTab==='tt'?(st[0]==='no'?'Цього дня в TikTok нічого.':'TikTok: карусель з Instagram, Ірина виставляє сама. Статус — '+st[1]+'.'):'Instagram веде окрема сесія. Статус дня — <b>'+st[1]+'</b>. Тексти й слайди — у Notion.'}</div>`;
+  }else{
+    const it=itemsFor(x.d,selTab);
+    body=it.length?`<ul class="list">${it.map(p=>`<li><span class="ck ${p.done?'y':''}" aria-label="${p.done?'вийшло':'заплановано'}">${p.done?'✓':''}</span><div class="t">${p.h?`<a href="${esc(p.h)}">${esc(p.t)}</a>`:esc(p.t)}<small>${esc([p.w,p.k].filter(Boolean).join(' · '))||NET[selTab].n}</small></div><span class="when ${p.done?'done':''}">${p.done?'вийшло':'о '+esc(p.w)}</span></li>`).join('')}</ul>`:'<div class="empty">Тут поки порожньо.</div>';
+  }
+  const all=s.slice(0,3).every(c=>c==='✅');
+  document.getElementById('det').innerHTML=`<div class="tag" style="color:var(--red2)">${esc(fmt(x.d))}</div><h2 style="margin-top:4px">${esc(x.t)}</h2>
+   <div class="meta"><span class="badge ${all?'ok':'pl'}">${all?'Опубліковано':esc(x.s)}</span>${s.map((c,i)=>`<span class="badge">${NETS5[i][1]} ${c}</span>`).join('')}</div>
+   <div class="tabs">${tabs}</div>${body}
+   <a class="open" href="https://app.notion.com/p/${x.u}">Відкрити день у Notion ↗</a>`;
+  document.querySelectorAll('#det .tabs button').forEach(b=>b.onclick=()=>{selTab=b.dataset.t;det()});
+}
+cal();det();
+function all(){kpis();mult();stack();today();tops()}
+document.getElementById('chips').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;sel=b.dataset.n;document.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c===b));all()};
+all();ideas();
+}
+</script>
