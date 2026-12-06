@@ -186,8 +186,8 @@ main{padding-block:0 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px
 
   <div class="grid">
     <section class="card">
-      <h2>Threads росте, Telegram просів</h2>
-      <p>Середні перегляди одного поста по тижнях. В Instagram — лайки: перегляди Meta поки не віддає.</p>
+      <h2>Instagram і Threads ростуть, Telegram просів</h2>
+      <p>Telegram і Threads — середні перегляди одного поста. Instagram — усі перегляди профілю за тиждень.</p>
       <div class="mult" id="mult"></div>
     </section>
     <section class="card">
@@ -217,7 +217,7 @@ main{padding-block:0 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px
     <ol class="find">
       <li><b>Threads</b> — ранки 8:00 і 10:30 найсильніші. Пости з посиланням на Telegram найслабші: краще лінк у перший коментар.</li>
       <li><b>Telegram</b> — перегляди впали з ~29 до ~16 на пост, коли постів стало багато. Новий формат (4 на день) перевіримо 13.12.</li>
-      <li><b>Instagram</b> — ранкові каруселі 8–13 лайків, вечірні казки 2–3. Більше Reels з тобою в кадрі.</li>
+      <li><b>Instagram</b> — за тиждень 4395 переглядів і 511 охоплених (було 901 і 225). Найкраще — ранкові каруселі й «Попелюшка» (~380–390). Збережень майже нема: просити «збережи».</li>
     </ol>
   </section>
 
@@ -230,7 +230,7 @@ main{padding-block:0 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px
 const NET={tg:{n:'Telegram',c:'var(--tg)'},th:{n:'Threads',c:'var(--th)'},ig:{n:'Instagram',c:'var(--ig)'}};
 const FOL={tg:[124,-1],th:[358,null],ig:[1483,null]};
 const WEEKS=['16.11','23.11','30.11','07.12'];
-const REACH={tg:{u:'переглядів',v:[null,29,16]},th:{u:'переглядів',v:[null,48,52]},ig:{u:'лайків',v:[11,11.3,7.2]}};
+const REACH={tg:{u:'переглядів',v:[null,29,16]},th:{u:'переглядів',v:[null,48,52]},ig:{u:'переглядів за тиждень',v:[884,901,4395]}};
 const POSTS={tg:[0,6,31,null],th:[0,7,33,null],ig:[1,3,14,null]};
 const PLAN={tg:28,th:42,ig:0};
 const TODAY=[
@@ -244,7 +244,7 @@ const TODAY=[
  {t:'Слово «поки»',n:'tg',w:'завтра 20:00'}];
 const TOPS=[
  {n:'th',t:'Знаєш, що найдовше живе в пам\'яті? Не дипломи…',w:'05.12 · 8:00',v:'284',u:'перегл. · 18 ♥',h:'https://www.threads.com/@irina_artcouch_psy/post/DgjlauwDq42'},
- {n:'ig',t:'Доброго ранку. Дивись на картинку й не кажи, що не впізнала себе',w:'03.12 · карусель',v:'13',u:'♥',h:'https://www.instagram.com/p/DgeYph5HLSP/'},
+ {n:'ig',t:'Ну шо, Попелюшки, підтягуємось',w:'01.12 · вечірня казка',v:'393',u:'перегл. · 9 ♥',h:'https://www.instagram.com/p/Dgak0e4FLH3/'},
  {n:'tg',t:'Я зробила погано чи я погана?',w:'30.11 · 13:00',v:'29',u:'перегл.',h:'https://t.me/psy_mak_infa/1026'}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let sel='all';

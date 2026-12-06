@@ -47,6 +47,6 @@
 ## Аналітика (з 06.12.2026, прохання Ірини)
 - Notion «📊 Аналітика мереж»: `collection://42e79456-69cb-814b-832c-000b91e566e7` (на головній сторінці планувальника). Зріз = рядок на мережу + «Загальний аналіз».
 - Щонеділі 21:41 (Київ) — scheduled task «Щотижневий аналіз мереж».
-- Джерела: Telegram — підписники через бота, перегляди з публічної t.me/s/psy_mak_infa (t.me дозволено в мережі 06.12); Threads — graph.threads.net insights; Instagram — graph.facebook.com (IG 17841402200085494): лише лайки/коментарі, охоплень нема (бракує дозволу instagram_manage_insights).
+- Джерела: Telegram — підписники через бота, перегляди з публічної t.me/s/psy_mak_infa (t.me дозволено в мережі 06.12); Threads — graph.threads.net insights; Instagram — graph.facebook.com (IG 17841402200085494): з 06.12 новий маркер системного користувача з instagram_manage_insights — є охоплення, перегляди, збереження, репости (акаунт: metric_type=total_value; пост: /<media>/insights?metric=reach,views,saved,shares,total_interactions).
 - Перший зріз 06.12: Threads 358 підп., ~69 перегл./пост (ріст); Telegram 124 підп., ~13 перегл./пост (спад з ~29); Instagram 1483 підп., ~7 лайків/пост.
 - Вітрина «Студія» (06.12, прохання Ірини): artifact https://claude.ai/artifact/XMd16ZoZK39xTA8RJHhwV2 і публічний сайт без пароля https://iryna-studio.pages.dev (Cloudflare Pages, деплой через _worker.js multipart на /pages/projects/iryna-studio/deployments — звичайний wrangler не працює через проксі). Джерело — `06-студія/studio.html`. Оновлювати щонеділі разом з аналізом.
