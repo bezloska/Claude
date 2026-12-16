@@ -303,7 +303,7 @@ main{padding-block:0 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px
   </div>
 
   <div class="pane" id="p-an">
-    <p class="lead">Два тижні: 30.11–05.12 (тиждень 1) і 06–12.12 (тиждень 2, новий формат у Telegram і Threads). Цифри оновлено 13.12 увечері (щотижневий зріз). Пости останньої доби ще добирають перегляди.</p>
+    <p class="lead">Два тижні: 30.11–05.12 (тиждень 1) і 06–12.12 (тиждень 2, новий формат у Telegram і Threads). Цифри оновлено 16.12 (13.12 — повний тижневий зріз; 14–16.12 — перші дні експерименту «схеми»). Пости останньої доби ще добирають перегляди.</p>
     <div class="vs">
       <section class="card"><h3><i style="background:var(--th)"></i>Threads — росте</h3>
         <div class="vrow"><span>Перегляди профілю за день</span><i class="ar">233 →</i><b>638</b><em class="up">×2,7</em></div>
@@ -461,19 +461,19 @@ main{padding-block:0 48px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px
 <script>
 {
 const NET={tg:{n:'Telegram',c:'var(--tg)'},th:{n:'Threads',c:'var(--th)'},ig:{n:'Instagram',c:'var(--ig)'}};
-const FOL={tg:[122,-2],th:[359,1],ig:[1481,-2]};
-const WEEKS=['23.11','30.11','07.12'];
-const REACH={tg:{u:'переглядів',v:[29,22,15]},th:{u:'переглядів',v:[48,40,75]},ig:{u:'охоплених',v:[108,98,55]}};
-const POSTS={tg:[6,24,29],th:[7,26,45],ig:[3,13,17]};
+const FOL={tg:[121,-1],th:[359,0],ig:[1481,0]};
+const WEEKS=['23.11','30.11','07.12','14.12 (3 дні)'];
+const REACH={tg:{u:'переглядів',v:[29,22,15,10]},th:{u:'переглядів',v:[48,40,75,48]},ig:{u:'охоплених',v:[108,98,55,46]}};
+const POSTS={tg:[6,24,29,8],th:[7,26,45,14],ig:[3,13,17,3]};
 const PLAN={tg:0,th:0,ig:0};
 const TODAY=[
  {t:'Експеримент «схеми»: 3 пости (8:30, 13:00, 20:00) — чекає твого «Затверджено»',n:'tg',w:'14–17.12'},
  {t:'5 постів (07:00 схема, 10:30, 13:00, 18:00, 21:30) — чекає «Затверджено»',n:'th',w:'14–17.12'},
  {t:'Каруселі 7:30 і Reels — веде сесія Instagram',n:'ig',w:'14–15.12'}];
 const TOPS=[
- {n:'th',t:'Торо і хатинка біля озера',w:'12.12 · 8:00',v:'379',u:'перегл.',h:'https://www.threads.com/@irina_artcouch_psy/post/Dg1m_KADmSK'},
- {n:'ig',t:'Reels «До Нового року три тижні…»',w:'10.12 · Reels',v:'133',u:'охопл. · 257 перегл.',h:'https://www.instagram.com/reel/Dgw7cCAROg8/'},
- {n:'tg',t:'Пост 07.12 · 10:59',w:'07.12 · найкращий день тижня',v:'22',u:'перегл.',h:'https://t.me/psy_mak_infa/1079'}];
+ {n:'th',t:'«Довгі роки я шукала платформу для своїх колод»',w:'16.12 · 06:40',v:'148',u:'перегл.',h:'https://www.threads.com/@irina_artcouch_psy/post/Dg_xIU_lhHH'},
+ {n:'ig',t:'Reels «Що було після „і жили вони довго й щасливо“?»',w:'15.12 · Reels',v:'55',u:'охопл. · 88 перегл.',h:'https://www.instagram.com/reel/Dg-7cNExgPV/'},
+ {n:'tg',t:'Ранок 14.12 (схеми)',w:'14.12 · 10:18',v:'13',u:'перегл.',h:'https://t.me/psy_mak_infa/1107'}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let sel='all';
 const on=n=>sel==='all'||sel===n;
