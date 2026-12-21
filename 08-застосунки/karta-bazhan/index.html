@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Карта бажань</title>
+<meta name="claude:search" content="Мандрівний зошит «Карта бажань» у вигляді застосунку: шлях із 23 зупинок, на кожній одна-дві практики, вправи на тіло й почуття, малювання, метафоричні карти, казка, лист із майбутнього, сто бажань і збирання карти. Нічне небо з місяцем, замок і дорога з ліхтариками, далі сторінки-аркуші з полями для відповідей. Схоже на щоденник-марафон або покроковий курс самопізнання.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Marck+Script&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--night:#1b2444;--night2:#2a3563;--moon:#f6e7b8;--gold:#d9b45a;
+--paper:light-dark(#f7efe3,#1a2140);--card:light-dark(#fffaf1,#232b50);--ink:light-dark(#2b2a30,#efe6d2);
+--muted:light-dark(#7b6d5a,#b8ad97);--line:light-dark(#e2d3b9,#3a4372);--c:#2f7f86}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Lora,Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.1;margin:0}
+.script{font-family:"Marck Script","Cormorant Garamond",cursive;font-weight:400}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+textarea,input[type=text],select{font:16px/1.5 Lora,Georgia,serif;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);width:100%;padding:8px 2px;resize:none;border-radius:0}
+textarea{min-height:44px;overflow:hidden;background:repeating-linear-gradient(transparent 0 37px,var(--line) 37px 38px);border:0;line-height:38px;padding:0 2px;min-height:76px}
+textarea:focus,input:focus{outline:none;background-color:color-mix(in srgb,var(--c) 6%,transparent)}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(18px,env(safe-area-inset-left,0px))}
+a{color:inherit}
+
+/* hero */
+.hero{position:relative;background:linear-gradient(#141b38,#1f2a52 60%,#27346a);color:var(--moon);overflow:hidden;min-height:min(92vh,760px);display:flex;flex-direction:column}
+.hero svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;z-index:1;text-align:center;padding:clamp(40px,9vh,90px) 20px 0;flex:1;display:flex;flex-direction:column;align-items:center}
+.hero .kicker{font-family:"Cormorant Garamond",serif;font-size:19px;color:var(--gold);font-style:italic}
+.hero h1{font-family:"Marck Script",cursive;font-weight:400;font-size:clamp(64px,15vw,120px);line-height:.95;margin:.1em 0 .15em;color:var(--moon)}
+.hero p.sub{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:21px;max-width:28em;margin:0 auto;color:#efe2c0}
+.progress{margin:26px auto 0;background:rgba(15,20,45,.55);border:1px solid rgba(217,180,90,.35);border-radius:18px;padding:16px 20px;max-width:420px;width:100%;backdrop-filter:blur(2px)}
+.bar{height:8px;background:rgba(246,231,184,.15);border-radius:6px;overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;background:var(--gold);border-radius:6px}
+.progress small{color:#d8ccad;font-size:14px}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:12px 26px;border-radius:30px;border:0;background:var(--gold);color:#1b2444;font-weight:600;font-size:17px;margin-top:14px;text-decoration:none}
+.cta.ghost{background:transparent;color:inherit;border:1px solid currentColor}
+.author{font-family:"Cormorant Garamond",serif;color:var(--gold);font-weight:700;font-size:18px;position:relative;z-index:1;text-align:center;padding:0 0 22px;margin-top:auto}
+
+/* path */
+.part{padding:44px 0 10px;text-align:center}
+.part small{font-family:"Cormorant Garamond",serif;color:var(--muted);font-size:17px;font-style:italic}
+.part h2{font-family:"Marck Script",cursive;font-weight:400;font-size:clamp(38px,8vw,52px);color:light-dark(var(--night),var(--moon))}
+.part p{color:var(--muted);max-width:34em;margin:6px auto 0;font-style:italic}
+.road{position:relative;padding:18px 0}
+.road::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:14px;margin-left:-7px;background:light-dark(#d9ccb4,#3a4473);border-radius:7px}
+.road::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--gold);margin-left:-1px}
+.stop{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center;margin:10px 0}
+.stop .dot{grid-column:2;width:56px;height:56px;border-radius:50%;margin:auto;display:grid;place-items:center;font-family:"Marck Script",cursive;font-size:26px;border:3px solid var(--gold);background:var(--night2);color:var(--moon)}
+.stop .lab{padding:6px 14px;text-align:right;background:none;border:0;min-height:44px}
+.stop:nth-child(even) .lab{grid-column:3;text-align:left}
+.stop:nth-child(even) .dot{grid-row:1}
+.stop:nth-child(odd) .lab{grid-column:1;grid-row:1}
+.stop .lab b{display:block;font-family:"Cormorant Garamond",serif;font-size:20px;line-height:1.15}
+.stop .lab span{font-size:14px;color:var(--muted);font-style:italic}
+.stop.done .dot{background:var(--gold);color:var(--night)}
+.stop.open .dot{background:var(--gold);color:var(--night);box-shadow:0 0 0 8px color-mix(in srgb,var(--gold) 30%,transparent),0 0 24px var(--gold)}
+.stop.locked .dot,.stop.tomorrow .dot{background:light-dark(#efe6d4,#262e55);color:var(--muted);border-color:var(--line)}
+.stop.locked .lab,.stop.tomorrow .lab{opacity:.62}
+.stop .tag{display:inline-block;font-size:13px;background:var(--gold);color:var(--night);border-radius:10px;padding:0 8px;margin-top:2px;font-style:normal}
+.castle{text-align:center;padding:20px 0 10px}
+.castle svg{width:200px;max-width:60%}
+.foot{text-align:center;color:var(--muted);font-size:15px;padding:24px 0 48px}
+.foot button{background:none;border:0;text-decoration:underline;min-height:44px;color:var(--muted);padding:0 10px}
+@media(prefers-reduced-motion:no-preference){.stop.open .dot{animation:glow 2.4s ease-in-out infinite}}
+@keyframes glow{50%{box-shadow:0 0 0 12px color-mix(in srgb,var(--gold) 18%,transparent),0 0 34px var(--gold)}}
+
+/* day */
+.dayhead{background:var(--c);color:#fff8ea;padding:18px 0 34px}
+.dayhead .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.dayhead .back{background:rgba(255,255,255,.14);border:0;border-radius:22px;min-height:44px;padding:0 16px;color:#fff8ea}
+.dayhead .n{font-family:"Marck Script",cursive;font-size:22px;opacity:.9}
+.dayhead h1{font-size:clamp(36px,7vw,50px);margin-top:22px;line-height:1.05}
+.dayhead .s{font-family:"Marck Script",cursive;font-size:24px;opacity:.92;margin-top:4px}
+.chip{display:inline-block;background:rgba(255,255,255,.16);border-radius:12px;padding:2px 12px;font-size:14px;margin-top:12px}
+main.day{padding-top:26px;padding-bottom:30px}
+main.day p{margin:0 0 14px}
+.h2{margin:34px 0 14px;padding-top:22px;border-top:1px solid var(--line)}
+.h2 h2{font-size:32px;color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,white))}
+.h2 .script{font-size:22px;color:var(--muted)}
+.ex{background:var(--card);border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);border-radius:16px;margin:22px 0;overflow:hidden}
+.ex>h3{background:var(--c);color:#fff8ea;font-size:23px;padding:13px 18px}
+.ex .meta{background:color-mix(in srgb,var(--c) 12%,var(--card));padding:8px 18px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 22px}
+.ex .body{padding:14px 18px 18px}
+.steps{list-style:none;padding:0;margin:0 0 6px}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:5px 0}
+.steps button{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--c);background:transparent;color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,white));font-size:14px;font-weight:600;margin-top:1px;position:relative}
+.steps button::after{content:"";position:absolute;inset:-7px}
+.steps li.ok button{background:var(--c);color:#fff}
+.steps li.ok span{opacity:.6}
+.qs{border-top:1.5px dashed color-mix(in srgb,var(--c) 50%,transparent);margin-top:12px;padding-top:10px}
+.qs h4,.lbl{font-family:"Marck Script",cursive;font-weight:400;font-size:22px;color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,white));margin:6px 0}
+.q{margin:10px 0 6px;font-style:italic}
+.q::before{content:"? ";color:var(--c);font-weight:600}
+.src{font-size:13px;color:var(--muted);font-style:italic;text-align:right;margin-top:12px}
+.note{font-style:italic;color:var(--muted);margin-top:10px}
+.skip{background:none;border:0;color:var(--muted);font-size:14px;text-decoration:underline;min-height:44px;padding:0;margin-top:6px}
+.ex.skipped .body>*:not(.skipwrap){display:none}
+.ex.skipped>h3{opacity:.7}
+.tip{background:color-mix(in srgb,var(--c) 10%,var(--card));border-left:4px solid var(--c);border-radius:4px 14px 14px 4px;padding:14px 18px;margin:18px 0}
+.tip h4{font-family:"Marck Script",cursive;font-weight:400;font-size:22px;color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,white))}
+.tip p{font-style:italic;margin:6px 0 0!important}
+ul.st{padding:0;list-style:none}
+ul.st li{padding:4px 0 4px 24px;position:relative}
+ul.st li::before{content:"✦";position:absolute;left:0;color:var(--gold)}
+.checks li{display:flex;gap:12px;align-items:center;padding:6px 0;list-style:none}
+.checks{padding:0}
+.checks input{width:22px;height:22px;accent-color:var(--c);flex:none}
+.checks label{display:flex;gap:12px;align-items:center;min-height:36px}
+.sheet{background:var(--card);border:1.5px dashed color-mix(in srgb,var(--c) 60%,transparent);border-radius:16px;padding:16px 18px;margin:22px 0}
+.sheet>h3{font-size:24px;color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,white));margin-bottom:8px}
+.finish{text-align:center;padding:26px 0 50px}
+.finish .done{color:var(--muted);font-style:italic}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:26px;border:0;background:var(--c);color:#fff;font-weight:600;margin:6px}
+.btn.alt{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.sm{min-height:44px;padding:6px 16px;font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* widgets */
+.pal{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.pal button{width:40px;height:40px;border-radius:50%;border:2px solid var(--line)}
+.pal button.on{outline:3px solid var(--ink);outline-offset:2px}
+.circles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px}
+.circles .cc{text-align:center}
+.circles .cc button{width:min(92px,100%);aspect-ratio:1;border-radius:50%;border:2px dotted #8a6d45;background:var(--paper)}
+.circles input{text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:18px;border:0}
+.feel{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.feel label{display:flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:22px;padding:4px 10px 4px 6px;min-height:44px;cursor:pointer}
+.feel label.on{border-color:var(--ink)}
+.feel input[type=color]{width:30px;height:30px;border:0;padding:0;background:none;border-radius:50%}
+.feel input[type=radio]{position:absolute;opacity:0;width:1px;height:1px}
+.body-svg{display:block;width:min(240px,70%);margin:6px auto}
+.body-svg [data-z]{cursor:pointer;stroke:#8a6d45;stroke-width:2.5}
+details.m{border-bottom:1px solid var(--line)}
+details.m summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;font-family:"Cormorant Garamond",serif;font-weight:700;font-size:20px;cursor:pointer;list-style:none}
+details.m summary::after{content:"+";color:var(--c);font-size:24px}
+details.m[open] summary::after{content:"–"}
+details.m summary small{font-family:Lora,serif;font-weight:400;font-size:13px;color:var(--muted);margin-left:auto;margin-right:12px}
+.fl{font-size:14px;color:var(--muted);margin-top:8px;display:block}
+.wadd{display:flex;gap:8px;margin:10px 0}
+.wadd input{flex:1}
+.wl{list-style:none;padding:0;margin:0;counter-reset:w}
+.wl li{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line);min-height:46px;counter-increment:w}
+.wl li::before{content:counter(w);font-size:13px;color:var(--muted);width:26px;flex:none}
+.wl li span{flex:1;padding:6px 0}
+.ib{width:44px;height:44px;border:0;background:none;font-size:20px;flex:none;color:var(--muted)}
+.ib.on{color:#c4455d}
+.count{font-family:"Marck Script",cursive;font-size:30px;color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,white))}
+.timer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:color-mix(in srgb,var(--c) 10%,var(--card));border-radius:14px;padding:12px 14px;margin:12px 0}
+.timer .t{font-family:"Cormorant Garamond",serif;font-size:40px;font-weight:700;min-width:3.2em;font-variant-numeric:tabular-nums}
+.timer.ring .t{color:#c4455d}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:22px;overflow:hidden;flex-wrap:wrap}
+.seg button{border:0;background:none;min-height:40px;padding:0 12px;font-size:14px}
+.seg button.on{background:var(--c);color:#fff}
+.tw{border-bottom:1px solid var(--line);padding:10px 0}
+.tw p{margin:0 0 6px!important}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin:14px 0}
+.pair button{min-height:110px;border-radius:16px;border:2px solid var(--c);background:var(--card);padding:14px;font-size:17px}
+.pair button:hover{background:color-mix(in srgb,var(--c) 10%,var(--card))}
+.rank{padding-left:0;list-style:none;counter-reset:r}
+.rank li{counter-increment:r;display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.rank li::before{content:counter(r);font-family:"Marck Script",cursive;font-size:24px;width:28px;color:var(--c)}
+.rank li.top{font-weight:600}
+.rank li b{margin-left:auto;font-size:14px;color:var(--muted);font-weight:400}
+.grid9{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.grid9 div{border-radius:12px;padding:10px;min-height:96px;border:1.5px solid}
+.grid9 div h5{margin:0 0 4px;font-family:"Cormorant Garamond",serif;font-size:16px;line-height:1.1}
+.grid9 div ul{margin:0;padding-left:16px;font-size:13px}
+.grid9 .me{display:grid;place-items:center;text-align:center;background:light-dark(#fbefc4,#4a4320);border-color:var(--gold)}
+.frame9{border:1.5px solid var(--gold);border-radius:14px;padding:8px 10px;background:light-dark(#f6ecd7,#2f2c3e);text-align:center;font-family:"Cormorant Garamond",serif;font-weight:700}
+.sq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,150px);gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
+.sq select{font-size:15px}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.months .mo{border:1.5px solid var(--c);border-radius:14px;padding:10px 12px;background:var(--card)}
+.months .mo h4{font-family:"Marck Script",cursive;font-weight:400;font-size:24px;color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,white))}
+.cap{font-size:13px;color:var(--muted);letter-spacing:0}
+.woop{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0;background:var(--card)}
+.woop h4{font-size:21px}
+.road4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}
+.road4 div{text-align:center;font-size:14px}
+.road4 i{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 4px;border-radius:50%;border:2px solid var(--c);font-family:"Marck Script",cursive;font-style:normal;font-size:22px}
+.sample{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:300px;margin:16px auto;background:light-dark(#efe1c2,#3a3650);padding:14px;border-radius:10px;border:3px solid #b8925a}
+.sample div{aspect-ratio:1;background:#fff;padding:5px 5px 14px;box-shadow:0 2px 3px rgba(0,0,0,.18);transform:rotate(var(--r,0deg))}
+.sample div i{display:block;height:100%;background:var(--b)}
+.sample .sun{background:radial-gradient(circle,#f3cf74 35%,#fbe6a6 36% 55%,transparent 56%);box-shadow:none;padding:0}
+.stars li{flex-wrap:wrap}
+.stars .d{font-size:13px;color:var(--muted)}
+.rhythm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:14px 0;text-align:center}
+.rhythm div{font-size:14px;color:var(--muted);font-style:italic}
+.rhythm b{display:grid;place-items:center;aspect-ratio:1;border-radius:50%;border:2px solid var(--c);font-family:"Cormorant Garamond",serif;font-style:normal;color:var(--ink);font-size:16px;margin:0 auto 6px;width:min(96px,100%)}
+.ci{border:1px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.ci h5{margin:0;font-family:"Cormorant Garamond",serif;font-size:18px}
+.ci p{margin:4px 0!important;font-size:15px}
+.ci p b{font-weight:600}
+dialog{border:0;border-radius:18px;padding:22px;max-width:min(460px,92vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(10,14,30,.6)}
+dialog h3{font-size:26px;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--night);color:var(--moon);padding:10px 18px;border-radius:20px;font-size:15px;z-index:9;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.save{font-size:13px;color:var(--muted);text-align:center;margin-top:-6px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+th{font-family:"Cormorant Garamond",serif;font-size:17px;color:light-dark(var(--c),color-mix(in srgb,var(--c) 45%,white))}
+.scroll{overflow-x:auto}
+@media(max-width:520px){.pair{grid-template-columns:1fr}.pair button{min-height:76px}.stop .lab b{font-size:18px}.road4 div,.rhythm div{font-size:13px}}
+</style>
+</head>
+<body>
+<div id="app"><div class="hero"><div class="in"><div class="kicker">мандрівний зошит</div><h1>Карта бажань</h1><p class="sub">практики, вправи і робочі аркуші, щоб почути себе і зібрати свою карту</p></div></div></div>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const COL={1:'#2f7f86',2:'#c08530',3:'#a0506e',4:'#8a4f7d',5:'#b0603e',6:'#4a5ca0',7:'#7a5a3a',8:'#2c3e6b',9:'#9a3c4a',10:'#4f7f4c',11:'#6a4f9a',12:'#3f7a6a',13:'#2f6f8a',14:'#a8842a',15:'#c0604a',16:'#5a6aa8',17:'#8a5a3a',18:'#4f6a3c'};
+const ex=(n,time,need,steps,qs,o={})=>({k:'ex',n,time,need,steps,qs,...o});
+const P=t=>({k:'p',t}), tip=(t,x)=>({k:'tip',t,x}), L=a=>({k:'ul',a}), H=(t,s,ch)=>({k:'h',t,s,ch}), W=(w,o={})=>({k:'w',w,...o});
+const PARTS={1:['Частина перша','Розминка для душі','Тут ми ще нічого не клеїмо. Ми знайомимося з собою: як ти зараз, що було цього року, чого тобі хочеться насправді. Це найважливіша частина. Що краще ти її проживеш, то живішою вийде карта.'],2:['Частина друга','Будуємо карту','Бажання знайдені і зважені. Тепер розкладаємо їх по твоїх дев’яти квадратах, плануємо рік по місяцях, шукаємо образи і збираємо карту. А наприкінці влаштовуємо маленьке свято.'],3:['Частина третя','Карта живе','Карта готова, і тепер вона працює разом з тобою. Тут про те, де її тримати, як щомісяця звірятися з нею і як помічати свій шлях.']};
+const SPH=[['zd','Здоров’я і краса','спорт, тіло, зовнішність','#4f7f6a','Як я хочу почуватися у своєму тілі щодня? Що мене робить красивою для себе?'],['sim','Сім’я і рід','діти, батьки, дім','#5a7f4c','Що я хочу зберегти, а що змінити вдома? Як мені хочеться проводити час із близькими?'],['fin','Фінанси','гроші, великі покупки','#c08530','Що для мене означає «мені вистачає»? Яку велику покупку я хочу зробити?'],['roz','Саморозвиток','навчання, духовність','#4a5ca0','Чого мені цікаво навчитися? Що живить мене зсередини?'],['me','Моє щасливе фото','тут я подобаюся собі','#d9b45a',''],['kar','Кар’єра і справа','робота, бізнес, амбіції','#2c3e6b','Яка справа мене наповнює? За що я хочу, щоб мене знали?'],['hob','Хобі і творчість','час для душі','#8a4f7d','Що мені хочеться створити? Де мій час тільки для душі?'],['lub','Любов','стосунки, кохання','#b0464e','Як я хочу почуватися поруч із коханою людиною?'],['dr','Друзі і команда','оточення, партнерство','#2f6f8a','Хто мені потрібен поруч? З ким я хочу познайомитися?'],['vid','Відпочинок і подорожі','розваги, яскравість: зроби з цього рамку для всієї карти','#a8842a','Куди мене тягне? Що робить моє життя яскравим?']];
+const MONTHS=['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+
+const D=[
+{id:'start',p:1,ch:1,t:'Що це за мандрівка',s:'і як нею користуватися',b:[
+P('Карта бажань — це колаж про рік, якого тобі хочеться. Але сама картинка — лише фінал. Уся магія відбувається раніше: коли ти зупиняєшся, озираєшся на свій рік, дозволяєш собі хотіти і відрізняєш свої бажання від чужих.'),
+P('Тому цей зошит не про те, як правильно клеїти. Він про те, як прийти до карти вже з відповідями. Тут багато вправ: ми малюватимемо каракулі, витягатимемо метафоричні карти, писатимемо казку і лист собі з майбутнього. Деякі з них здадуться дивними. Спробуй усе одно. Часто найдивніша вправа приносить найважливіше відкриття.'),
+tip('Без поспіху і без оцінок','Тут немає правильних відповідей і гарних чи поганих малюнків. Є тільки ти і те, що ти помічаєш. Якщо якась вправа зачіпає занадто сильно, зупинись, подихай, зроби паузу. Ти завжди можеш пропустити вправу або повернутися до неї пізніше.'),
+tip('Як іде ця мандрівка','Зошит розкладено на 23 зупинки. На кожній одна-дві вправи, приблизно 20–60 хвилин. Наступна зупинка відкривається наступного дня, а якщо є сили, можна пройти дві за день. Відповіді записуй прямо тут, у полях з лінійками, а малюнки роби на папері.'),
+H('Готуємо простір і себе','маленький ритуал входу',2),
+P('Уяви, що до тебе приходить важлива гостя: ти сама. Як ти її зустрінеш?'),
+W('checks',{t:'Що підготувати',a:['Зошит або щоденник, який буде лише для цієї мандрівки','Кольорові олівці, фломастери, пастель, а якщо хочеш, і фарби','Кілька аркушів А4 для малюнків і А3 для великих вправ','Колода метафоричних карт (якщо немає, підійдуть листівки або журнальні картинки)','Старі журнали, ножиці, клей','Основа для карти: ватман А2 чи А1, картон або коркова дошка','Твої фото: де ти щаслива і подобаєшся собі','Телефон, щоб гортати галерею року (а потім вимкнути сповіщення)','Чай, плед, улюблена музика, свічка']}),
+ex('Ключ від дверей','5 хвилин','свічка або настільна лампа, зошит',['Прибери зі столу все зайве. Хай на ньому лишиться тільки те, що потрібне для мандрівки.','Запали свічку або увімкни теплу лампу. Це знак: зараз час для мене.','Зроби три повільних видихи. На кожному видиху відпускай одну справу, яка ще крутиться в голові.','Напиши на першій сторінці зошита: «Я дозволяю собі…» і продовж речення три рази. Наприклад: «…хотіти багато», «…не знати відповіді одразу», «…гратися».'],['Що мені зараз заважає бути тут?','Чого я чекаю від цієї мандрівки?']),
+W('fields',{t:'Мій договір із собою',a:['Я дозволяю собі…','Я піклуватимуся про себе так:'],date:'Дата, коли я почала мандрівку:'})]},
+
+{id:'zaraz',p:1,ch:3,t:'Як я зараз?',s:'почути тіло і почуття',b:[
+P('Бажання живуть не в голові, а в тілі. Перш ніж питати себе «чого я хочу?», варто подивитися, з чим ти приходиш. Утома, тривога чи роздратування теж мають право бути. Коли ти їх помічаєш, вони менше керують твоїми бажаннями з-за лаштунків.'),
+ex('Тілесний сканер','5–7 хвилин','тиша, зручне місце',['Сядь зручно, постав стопи на підлогу. Можна заплющити очі.','Повільно веди увагу від маківки вниз: обличчя, шия, плечі, руки, груди, живіт, спина, ноги, стопи.','Біля кожної частини затримайся на подих. Що там: тепло чи холод, напруга чи легкість, нічого?','Не намагайся нічого змінити. Просто помічай, як допитлива мандрівниця, що вивчає нову країну.','Розплющ очі й запиши три слова про своє тіло зараз.'],['Три слова про моє тіло зараз','Де мені найлегше?','Де найбільше напруги? Що вона хоче мені сказати?','Чому моєму тілу зараз хочеться?']),
+ex('Погода всередині','10 хвилин','аркуш А4, олівці',['Запитай себе: якби мій стан зараз був погодою, якою саме? Сонце крізь хмари, туман, гроза, перший сніг?','Намалюй цю погоду. Не треба красиво, треба чесно.','Подивися на малюнок і дай йому назву.','А тепер намалюй поруч погоду, в якій тобі хотілося б жити цього року.'],['Назва мого малюнка','Що змінилося між двома малюнками?','Що могло б допомогти моїй погоді хоч трохи змінитися вже цього тижня?'])]},
+
+{id:'kola',p:1,ch:3,t:'Дев’ять кіл і карта почуттів',s:'почути тіло і почуття',b:[
+ex('Дев’ять маленьких кіл','20 хвилин','кола нижче або аркуш, олівці чи фарби',['Розфарбуй кожне коло так, як для тебе виглядає названа емоція: кольором, лініями, плямами. Почни зі складних і рухайся до приємних.','Біля кожного кола згадай, коли ти востаннє відчувала цю емоцію і де вона відгукується в тілі.','Якщо хочеш, виріж кола і склади з них одну велику композицію так, як підказує відчуття.'],['Яке коло найяскравіше? Яке далося найважче?','Якої емоції мені хочеться більше в наступному році?','Яке коло я хотіла б розмалювати ще раз через рік?'],{src:'За мотивами техніки «9 маленьких мандал» А. Коробкіна.',w:'circles'}),
+W('body')]},
+
+{id:'ruka',p:1,ch:4,t:'Розігріваємо руку',s:'арттерапевтична розминка',b:[
+P('Ці вправи для тих, хто «не вміє малювати». Тут уміння не потрібне взагалі. Рука розігрівається, внутрішній критик відпочиває, і в малюнку раптом проступає те, що словами сказати не виходило.'),
+ex('Каракуля, яка ожила','15 хвилин','аркуш А4, олівець, кольорові олівці, музика',['Увімкни музику, яка тобі зараз подобається.','Заплющ очі і вільно води олівцем по аркушу: петлі, зигзаги, хвилі. Хвилину-дві, без жодного задуму.','Розплющ очі і покрути аркуш. Пошукай у клубку ліній образ: тварину, обличчя, предмет, місце.','Обведи і розфарбуй те, що побачила. Додай деталі, щоб образ ожив.','Придумай про нього коротку історію з трьох-п’яти речень.'],['Моя історія про образ','Кого чи що я побачила?','Що цей образ хоче мені сказати?','Яке бажання ховається в моїй історії?'],{src:'За мотивами техніки «Каракулі і метаморфози» О. Копитіна.'}),
+ex('Мандала мого зараз','15–20 хвилин','аркуш А4, олівці або фарби, тарілка, щоб обвести коло',['Обведи на аркуші велике коло.','Знайди його центр і почни малювати звідти. Що завгодно: кольори, візерунки, символи.','Якщо хочеться вийти за межі кола, виходь.','Коли закінчиш, познач, де верх малюнка, підпиши його і постав дату.'],['Що я відчуваю, коли дивлюся на свою мандалу?','Які три слова приходять на думку?','Що в центрі? Що це означає для мене?','Де я хочу її тримати?'],{src:'За мотивами методики мандали Дж. Келлог.'})]},
+
+{id:'kvadrat',p:1,ch:4,t:'Чорний квадрат',s:'арттерапевтична розминка',b:[
+ex('Чорний квадрат','15 хвилин','аркуш А4, чорний олівець або фарба, кольорові олівці',['Намалюй чорний квадрат такого розміру, як тобі хочеться. Нехай він показує все, що тебе зараз не влаштовує і втомлює.','Подивися на нього хвилину.','А тепер домалюй довкола і поверх нього що завгодно, щоб картина почала тобі подобатися. Вікна, квіти, зорі, двері, світло.','Дай новій картині назву.'],['Назва моєї нової картини','Що я додала першим?','Що це означає в моєму реальному житті?','Що змінилося у відчутті від малюнка?','Яке бажання народилося з цієї трансформації?'],{note:'Ця вправа гарно звільняє місце. Те, що тебе втомлює, теж може стати підказкою для бажань: за втомою від шуму часто стоїть бажання тиші.',src:'За мотивами техніки «Чорний квадрат» В. Назаревича.'})]},
+
+{id:'galereya',p:1,ch:5,t:'Озираюся на рік',s:'галерея мого року',b:[
+P('Це моя улюблена вправа перед кожною картою. Ми так швидко біжимо, що забуваємо, скільки всього встигли прожити. А коли бачиш свій рік цілком, бажання на наступний з’являються самі.'),
+ex('Галерея року','40–60 хвилин','телефон, аркуш нижче',['Відкрий галерею в телефоні і почни з січня.','Гортай місяць за місяцем. Не поспішай, дозволь собі згадати.','Для кожного місяця запиши відповіді на чотири запитання: які важливі події були? за що я вдячна? що планувалося і що реалізувалося? яке досягнення місяця?','Коли дійдеш до грудня, перечитай усе і підкресли те, що найбільше гріє.'],['Що мене здивувало, коли я побачила свій рік цілком?','Що я хочу взяти з собою в наступний рік?','Що я хочу залишити в цьому році?'],{note:'Якщо якийсь місяць був важким, це теж частина шляху. Запиши про нього стільки, скільки хочеться, і обов’язково знайди хоча б одну маленьку річ, за яку можна подякувати.',w:'gallery'})]},
+
+{id:'nagorody',p:1,ch:5,t:'Нагороди року',s:'галерея мого року',b:[
+ex('Нагороди року','10 хвилин','зошит, кольорові ручки',['Ти ведуча власної церемонії нагородження. Придумай 5–7 номінацій.','Наприклад: «Найсміливіший крок», «Найсмачніший вечір», «Людина року», «Відкриття року», «Я пишаюся собою за…».','Визнач переможців і вручи собі нагороди. Можна намалювати медалі.'],['Яка нагорода найдорожча?','Яку номінацію мені хочеться виграти наступного року?'],{w:'awards'})]},
+
+{id:'mak',p:1,ch:6,t:'Метафоричні карти',s:'коли образ говорить першим',b:[
+P('Метафоричні карти — мій улюблений інструмент. Ти дивишся на картинку, і раптом говориш про себе те, що давно знала, але не казала. Значення карти народжується з твоїх асоціацій. Не з книжки і не з моїх слів, а з того, що бачиш саме ти.'),
+tip('Немає колоди?','Підійдуть листівки, журнальні вирізки, перевернуті догори зворотом фото з інтернету або навіть картини з музейного сайту. Головне, щоб образів було хоча б 20 і ти обирала їх не думаючи.'),
+W('steps',{t:'Як говорити з картою',a:['Опиши, що ти бачиш, буквально: кольори, предмети, людей.','Скажи, що відчуваєш, коли дивишся.','Продовж речення від імені карти або когось на ній: «Я…».','Запитай себе: як це пов’язано з моїм життям зараз?']}),
+ex('Хочу · Можу · Треба','20 хвилин','колода МАК або 20+ картинок, зошит',['Обери, як тягнеш карти: у відкриту, коли ти дивишся на образи, чи всліпу.','Перша карта: «Я хочу…». Опиши її і продовж речення.','Друга карта: «Я можу…». Опиши і продовж.','Третя карта: «Мені треба…». Опиши і продовж.','Поклади карти поруч і подивися на них разом.'],['Я хочу…','Я можу…','Мені треба…','Яка карта викликає найсильніші почуття?','Чи є між картами зв’язок? А суперечка?','Що з «треба» насправді не моє?','Що з «можу» допоможе моєму «хочу»?'],{src:'За мотивами техніки «Хочу–Можу–Треба» з добірки МАК-технік.'})]},
+
+{id:'golosy',p:1,ch:6,t:'Три голоси бажань',s:'коли образ говорить першим',b:[
+ex('Три голоси бажань','30 хвилин','колода МАК або картинки, зошит',['Витягни три карти у відкриту, ті, що відгукуються найбільше.','Перша карта — моє бажання для себе самої.','Друга карта — моє бажання для моєї родини і дому.','Третя карта — моє бажання про мене у світі: робота, люди, справа.','Опиши кожну карту, а потім склади з трьох одну історію.'],['Моя історія з трьох карт','Чого я хочу зараз і що на карті про це говорить?','Що я готова зробити для цього бажання?','Яке з трьох бажань найскладніше? Чому?'],{src:'За мотивами техніки «Голос мотиву».'}),
+ex('Карта-провідниця на рік','10 хвилин','колода МАК',['Перемішай колоду і запитай: «Яка я в наступному році?»','Витягни одну карту всліпу.','Подивися, опиши, дай їй ім’я.','Сфотографуй її. Потім вона може стати частиною твоєї карти бажань.'],['Ім’я моєї карти-провідниці','Що в цій карті мене тішить?','Що насторожує? Що я про це думаю?'])]},
+
+{id:'zhyttya',p:1,ch:7,t:'Моє життя як…',s:'коли напряму сказати важко',b:[
+P('Казка — найбезпечніше місце, щоб поговорити про важливе. Там можна бути королевою, лисицею чи вітром, і водночас говорити про себе. У «Казковій подорожі» я бачу це щоразу: героїня, яку обираєш, знає про тебе більше, ніж здається.'),
+ex('Моє життя як…','20–30 хвилин','кілька аркушів А4, олівці або фарби',['Обери дві-три теми з цих: моє життя як дорога, як ріка, як гора, як гра, як вогонь, як страва.','Намалюй кожну на окремому аркуші. Порядок обирай сама.','Подивися на малюнки разом і розкажи собі, що на них.'],['Які теми я обрала','Що я відчуваю, коли дивлюся на свої малюнки?','Як відгукуються ці відчуття в тілі?','Як події мого життя перегукуються з малюнками?','Що мені хочеться домалювати, перемалювати чи замалювати? Зроби це.'],{src:'За мотивами техніки «Моє життя як…».'})]},
+
+{id:'geroinya',p:1,ch:7,t:'Героїня мого року',s:'коли напряму сказати важко',b:[
+ex('Героїня мого року','40 хвилин','зошит, кольорові ручки, за бажанням МАК',['Уяви, що наступний рік — це казка, а ти в ній головна героїня. Хто вона? Принцеса, мандрівниця, чарівниця, звір, птах?','Пройди шість зупинок казки нижче і запиши відповідь на кожній.','Можна витягнути на кожну зупинку карту з колоди МАК.','Тепер напиши казку від початку до кінця. Почни зі слів «Жила-була…» і обов’язково дай їй щасливий кінець.','Прочитай казку вголос. Можна собі, можна близькій людині.'],['Чого героїня хоче найбільше?','Яка тінь стоїть у неї на дорозі? На що вона схожа в моєму житті?','Хто їй допомагає? Хто міг би допомогти мені?','Який дар вона приносить додому? Що з цього я хочу на карту?'],{w:'fairy'})]},
+
+{id:'maibutnie',p:1,ch:8,t:'Подорож у майбутнє',s:'побачити рік, який хочеться прожити',b:[
+P('Ця вправа — тиха прогулянка в уяві. Прочитай текст повільно або запиши його голосом на диктофон і послухай із заплющеними очима. Якщо в якийсь момент стане неприємно, просто розплющ очі і повернися сюди. Ти керуєш цією подорожжю.'),
+ex('День через рік','15 хвилин уявлення і 15 хвилин запису','тиха кімната, диктофон за бажанням, зошит',['Сядь або ляж зручно. Зроби кілька повільних вдихів і видихів.','Прочитай або послухай текст у рамці нижче.','Побудь у цьому дні стільки, скільки хочеться.','Повертайся повільно: поворуши пальцями, потягнися, розплющ очі.','Одразу запиши або намалюй усе, що побачила, навіть дрібниці.'],['Мій день через рік: що я побачила','Що мене найбільше здивувало в цьому дні?','Що я відчувала? Де це відчуття жило в тілі?','Що з побаченого я хочу перенести на карту?'],{pre:tip('Текст для подорожі','Уяви, що минув рік. Ти прокидаєшся в один із найкращих днів свого життя. Не поспішай розплющувати очі. Що ти чуєш? Яке світло в кімнаті? Ти встаєш. Яка це кімната, який дім? Хто поруч або хто напише тобі сьогодні зранку? Ти йдеш до дзеркала. Як ти виглядаєш, як почуваєшся у своєму тілі? Що ти вдягаєш? Подивися, чим ти займаєшся вдень. Де ти, з ким, що в тебе в руках? Що тебе радує в цій справі? Зверни увагу на дрібниці: запах кави, звуки, кольори. Ввечері ти згадуєш минулий рік. Що ти зробила, чого навчилася, на що наважилася? Що ти кажеш собі, коли згадуєш себе рік тому? Побудь у цьому почутті. Подякуй собі з майбутнього і повільно повертайся.')})]},
+
+{id:'lyst',p:1,ch:9,t:'Лист із майбутнього',s:'коли ти сама собі пишеш відповідь',b:[
+P('Після подорожі в майбутнє добре написати лист. Від тебе, яка вже прожила цей рік, до тебе сьогоднішньої. Майбутня ти знає, що вийшло. Вона підтримає, підкаже і, можливо, трохи посміється з твоїх тривог.'),
+ex('Лист від мене через рік','20–30 хвилин','гарний папір або сторінка нижче, ручка, конверт',['Постав дату через рік. Почни зі звертання: «Моя люба…» і своє ім’я.','Розкажи, що змінилося за рік. Пиши в минулому часі, ніби це вже сталося.','Розкажи, що було непросто і як ти з цим впоралася.','Дай собі сьогоднішній дві-три поради.','Наприкінці скажи собі те, що найбільше хочеться почути.','Поклади лист у конверт і напиши «Відкрити …» з датою через рік.'],['Які слова в листі мене зворушили?','Що з листа я хочу пам’ятати щодня?'],{pre:W('letter')})]},
+
+{id:'sto',p:1,ch:10,t:'Сто бажань',s:'дозволити собі хотіти',b:[
+P('Ну що, розігріта? Тепер найвеселіше. Сто бажань звучить страшно, але це гра на швидкість, а не іспит.'),
+ex('Сто бажань у три раунди','30–40 хвилин','список нижче, таймер',['Раунд перший, 10 хвилин. Пиши все, що спадає на думку. Великі мрії і дрібниці, серйозне і смішне. «Нові кросівки» і «свій кабінет» мають однакове право бути тут.','Перерва 3 хвилини: потягнися, подихай, випий води.','Раунд другий, 10 хвилин. Підглянь у свої вправи: галерея року, казка, лист, день через рік. Що звідти просить потрапити в список?','Раунд третій, 10 хвилин, найцікавіший. Тут уже важко, і саме тут з’являються справжні бажання. Пиши навіть те, що здається дивним.','Перечитай список і познач сердечком ті бажання, від яких теплішає всередині.'],['Які бажання повторюються в різних словах?','Яке бажання мене здивувало?','Яке я боюся навіть записати?'],{w:'wishes'})]},
+
+{id:'svoye',p:1,ch:10,t:'Своє чи чуже',s:'дозволити собі хотіти',b:[
+ex('Своє чи чуже','15 хвилин','список бажань',['Візьми кожне бажання з сердечком і уяви, що воно вже здійснилося.','Прислухайся до тіла. Розширення, тепло, усмішка, бажання рухатися? Чи стискання, важкість, нудьга?','Біля кожного бажання постав позначку: «моє», «чуже», «не знаю».','Для «чужих» запитай: чий голос каже, що мені це треба? Мами, подруг, соцмереж?'],['Чи хочеться мені робити кроки до цього, а не лише отримати результат?','Чи радує мене сам шлях?'],{w:'tag'}),
+ex('Що я насправді хочу відчути','10 хвилин','список бажань',['Для кожного бажання з позначкою «не знаю» допиши: «Коли це в мене буде, я відчуватиму…».','Подивися на почуття, які вийшли. Часто за машиною стоїть свобода, а за «схуднути» — бажання подобатися собі.','Запиши, яким ще способом можна прийти до цього почуття.'],['Які почуття повторюються найчастіше? Можливо, це і є головна тема мого року?'],{w:'feelw'})]},
+
+{id:'terezy',p:1,ch:11,t:'Зважуємо бажання',s:'що найважливіше саме зараз',b:[
+P('Бажань багато, і це прекрасно. Але рік один. Тепер зважимо їх і знайдемо головні. Без цього кроку карта легко стає гарною, але розмитою.'),
+ex('Терези','20–30 хвилин','список бажань',['Обери з позначених бажань десять найважливіших.','Порівнюй бажання парами. Щоразу питай себе: «Якби я могла отримати тільки одне з двох, що б я обрала?»','Обирай переможця в кожній парі.','Застосунок порахує, скільки разів переміг кожен номер.','Подивися на бажання за балами. Перші три — твої головні бажання року.'],['Чи здивував мене переможець?','Яке бажання опинилося нижче, ніж я думала? Що я про це відчуваю?','Чи погоджуюся я з результатом? Якщо ні, що мені підказує моє «ні»?'],{src:'Ідея вправи — метод попарного порівняння, який часто використовують для визначення цінностей.',w:'terezi'})]},
+
+{id:'tsil',p:1,ch:11,t:'Головна ціль року',s:'що найважливіше саме зараз',b:[
+W('top3'),
+ex('Головна ціль року','20 хвилин','зошит',['Подивися на три бажання-переможці. Яке з них тягне за собою інші? Це і є головна ціль року.','Розклади її на частини, як у прикладі нижче.','Запиши, якою тобі треба бути, щоб її досягти, і який новий досвід знадобиться.'],['Що я можу зробити для цієї цілі вже цього тижня?','Хто може мені допомогти?']),
+tip('Приклад','Головна мета: зібрати групу на свою гру до весни. Мої цілі для цього: провести три пробні гри, щотижня писати пост про гру, попросити відгуки в учасниць. Якою мені потрібно бути: сміливою, послідовною, доводити почате до кінця. Новий досвід: навчитися запрошувати людей просто і без сорому.'),
+W('fields',{t:'Моя головна ціль',a:['Моя головна ціль року:','Мої цілі для цього:','Якою мені потрібно бути:','Який новий досвід мені знадобиться:']})]},
+
+{id:'kvadraty',p:2,ch:12,t:'Твої дев’ять квадратів',s:'сфери, з яких складається рік',b:[
+P('На своїх майстер-класах я пропоную малювати дев’ять квадратів. У центрі ти, навколо вісім сфер життя, а подорожі й яскравість життя можна зробити рамкою для всієї карти. Так ти точно не забудеш жодної сфери, навіть ту, про яку зазвичай не думаєш.'),
+ex('Розкладаю бажання по квадратах','20 хвилин','аркуш А3, кольорові олівці, список бажань',['Намалюй на аркуші 9 квадратів і підпиши їх, як на схемі нижче. Можеш перейменувати сфери своїми словами.','Розфарбуй кожен квадрат кольором, який для тебе пасує до цієї сфери.','Перенеси в квадрати бажання з твого списку. Головна ціль року отримує зірочку.','Подивися, де густо, а де порожньо.'],['Який квадрат найповніший? Чому?','Який порожній? Мені справді нічого там не хочеться, чи я боюся хотіти?','Як мої бажання в різних квадратах підтримують одне одного?'],{w:'squares'}),
+W('sphq'),
+tip('А якщо хочеться традиційних кольорів?','Є давня традиція фарбувати сектори певними кольорами: багатство зеленим і ліловим, славу червоним, любов рожевим, сім’ю зеленим, мудрість бежевим і коричневим, кар’єру синім, подорожі і творчість білим, золотим і сріблом. Можеш скористатися нею, а можеш довіритися своєму відчуттю. Для мене важливіше, щоб колір тебе радував.'),
+tip('Якщо квадрати тобі тісні','Колесо балансу (8 сфер, оцінка 1–10), вільний колаж за відчуттям без зон, стежка від «я зараз» до «я через рік» або карта однієї сфери. Обирай те, що відгукується.')]},
+
+{id:'misyatsi',p:2,ch:13,t:'План року по місяцях',s:'від мрії до календаря',b:[
+P('Карта показує, куди ти йдеш. План по місяцях показує, як. Це не жорсткий графік, а фокус уваги: що для мене головне цього місяця?'),
+ex('Дванадцять віконець','30 хвилин','аркуш нижче, головна ціль і список бажань',['Подивися на свою головну ціль року і на бажання в квадратах.','Для кожного місяця визнач одну головну ціль і ще дві-три невеликі.','Подумай про ритм року: у грудні та серпні сил зазвичай менше, у вересні та березні часто з’являється розгін.','Обов’язково додай кожному місяцю щось приємне просто для радості.'],['Чи не забагато в мене в одному місяці?','Де в моєму році відпочинок?','Що я роблю вже в січні?'],{w:'months'})]},
+
+{id:'obrazy',p:2,ch:14,t:'Образи і слова',s:'шукаємо те, що відгукується',b:[
+P('Тепер у тебе є бажання, сфери і план. Час шукати образи. Немає «правильної» картинки для грошей чи кохання. Є та, від якої в тебе всередині щось відгукується.'),
+L(['Гортай журнали чи фото повільно і вирізай усе, на чому зупиняється погляд. Розбиратися будеш потім.','Обирай картинки, де бажане вже є: не пошук роботи, а людина за улюбленою справою.','Шукай людей, які насолоджуються тим, чого ти хочеш. Схожих на тебе віком і настроєм або тебе саму на фото.','Не бери образи, у яких щось насторожує: сумне обличчя, дивний фон, неприємна деталь.','Вирізай і слова, фрази, цифри, які зачепили. Вони теж образи.']),
+ex('Як я почуваюся, коли це в мене є?','15 хвилин','купка вирізок',['Візьми кожну картинку в руки.','Запитай себе: «Як я себе почуваю, коли у мене це є?»','Якщо всередині тепло і радісно, картинка йде на карту. Якщо «ну, нормально», відклади її.'],['Що я тут бачу?','Що я відчуваю?','Яке моє бажання ця картинка показує?','Чи є тут щось, що мені не подобається?']),
+H('Як формулювати бажання','',14),
+W('rules'),
+W('reform')]},
+
+{id:'zbyrayemo',p:2,ch:15,t:'Збираємо карту',s:'крок за кроком',b:[
+W('steps',{t:'Крок за кроком',a:['Намалюй на основі 9 квадратів, підпиши і розфарбуй їх. Можна олівцями, фарбами або кольоровим папером.','У центр приклей своє фото, на якому ти щаслива і подобаєшся собі. Усе на карті навколо тебе і про тебе.','Спершу розклади всі образи, не приклеюючи. Подивися на загальну картину.','Для кожного квадрата можна обрати фонову картинку, яка задає настрій сфери, а поверх неї класти образи бажань.','Приклей образи, по одному квадрату за раз, починаючи з центру.','Біля кожного образу напиши бажання або приклей фразу з журналу.','Подивися на карту з відстані. Чи все тут тебе радує? Чи немає порожнеч, які муляють?','Прикрась карту, як хочеться: стрічки, наліпки, малюнки, блискітки.']}),
+W('sample'),
+tip('Маленька гра з напрямком','Якщо на картинці є рух — машина, літак, людина, що їде, — приклей її так, щоб рух ішов зліва направо. Ми читаємо зліва направо, і для ока це рух уперед. Не правило, а гра з відчуттям: подивися, як тобі більше подобається.'),
+tip('Перший маленький крок','Додай на карту одне невелике бажання, яке легко здійснити найближчими тижнями: нова книжка, прогулянка в улюбленому парку, зустріч із подругою. Коли воно справдиться, ти відчуєш рух.'),
+H('Від бажання до кроку','',15),
+P('Для трьох головних бажань зроби коротку вправу за методом WOOP психологині Габріеле Еттінген. Вона допомагає не лише мріяти, а й іти.'),
+W('woop')]},
+
+{id:'svyato',p:2,ch:16,t:'Свято завершення',s:'бо карту треба відсвяткувати',b:[
+P('Карта готова, і це варто відзначити. Ці маленькі ритуали не обов’язкові і не чарівні. Вони просто допомагають поставити гарну крапку, відчути, що ти щось завершила, і запам’ятати цей момент. Обирай ті, що до душі.'),
+W('checks',{t:'Мої ритуали',a:['Розповідь уголос. Стань перед картою і розкажи, що означає кожен образ. Можна собі, а можна людині, яка тебе підтримує. Коли кажеш уголос, бажання стають чіткішими.','Відбиток долоні. Намаж долоню фарбою і залиш відбиток на карті. Скажи: «Така моя воля! Хай буде так!» Це твій підпис під власним рішенням.','Печатка «До виконання». Напиши в кутку карти «До виконання, стверджую», дату і свій підпис. Як начальниця свого життя.','Блискітки. Посип карту блискітками. Просто тому, що це красиво і весело.','Лист-капсула. Напиши на окремому аркуші головне бажання року, поклади в конверт разом із листом із майбутнього і заклей до наступного грудня.','Подарунок світу. У перші дні після створення карти зроби щось добре для когось: допоможи, подаруй, підтримай. Гарний спосіб відзначити початок.','Фото карти. Сфотографуй карту на світанку, у перших променях. Це фото стане заставкою в телефоні.']}),
+ex('Перша розмова з картою','10 хвилин','готова карта, зошит',['Сядь перед картою і подивися на неї мовчки дві хвилини.','Запиши, що ти відчуваєш.','Запитай карту: «Що ти хочеш мені сказати?» і запиши відповідь, яка прийде.'],['Що я відчуваю','Що карта хоче мені сказати','Який образ притягує найбільше?','Який хочеться прибрати?','Чого на карті немає, хоча могло б бути?'])]},
+
+{id:'zhyve',p:3,ch:17,t:'Карта живе з тобою',s:'де тримати і як звірятися',b:[
+H('Де тримати','',17),
+L(['Повісь карту там, де бачиш її щодня: біля дзеркала, над робочим столом, на дверцятах шафи. Хтось за традицією вішає її на східну стіну, а для мене важливіше, щоб ти її бачила.','Дивись на неї зранку і ввечері, хоча б кілька секунд.','Зроби фото карти заставкою на телефоні, носи маленьку копію в гаманці або блокноті.','Показуй її тим, хто тебе підтримує. А якщо хочеш, тримай тільки для себе.']),
+H('Ритм','',17),
+W('rhythm'),
+ex('Зірочки здійсненого','весь рік','золота ручка або наліпки-зірочки',['Щойно бажання здійснилося, постав біля нього зірочку і дату.','Запиши в щоденник, як це сталося і що ти зробила для цього.','Якщо бажання перестало бути твоїм, прибери його без провини і подякуй йому.'],['Скільки зірочок у мене вже є?','Що спільного в бажань, які здійснюються найлегше?'],{w:'stars'}),
+H('Чого краще уникати','',17),
+W('avoid'),
+tip('Цифрова карта','Якщо ножиці не про тебе, карту можна зібрати в Canva, PowerPoint, Google Slides чи на дошці в Pinterest. Принцип той самий: спершу вся розминка, потім образи. А картинку, якої бракує, можна створити за допомогою штучного інтелекту. Тільки перевір, чи вона відгукується тобі, а не просто гарна.'),
+W('tolive')]}
+];
+const IDX=Object.fromEntries(D.map((d,i)=>[d.id,i]));
+
+/* ---------- state ---------- */
+const KEY='karta-bazhan-v1';
+const blank=()=>({v:1,start:null,done:{},f:{},st:{},skip:{},circ:{},body:{},feel:{},wishes:[],ten:[],wins:{},checkins:[],stars:{},free:false,finish:null,updated:0});
+let S=blank();
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(blank(),JSON.parse(r))}catch(e){}
+const hot=window.claude&&window.claude.hot;
+let db=null,docRef=null,writing=false,pending=false,syncState='local';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const fmt=s=>{if(!s)return'';const[y,m,d]=s.split('-');return d+'.'+m+'.'+y};
+const addDays=(s,n)=>{const[y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d+n);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tSave;
+function save(now){
+  S.updated=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  clearTimeout(tSave);tSave=setTimeout(remote,now?50:1500);
+}
+async function remote(){
+  if(!docRef)return;
+  if(writing){pending=true;return}
+  writing=true;
+  try{await docRef.set({json:JSON.stringify(S),updated:S.updated});syncState='cloud'}catch(e){syncState='local'}
+  writing=false;
+  if(pending){pending=false;remote()}
+  const el=document.getElementById('savest');if(el)el.textContent=saveText();
+}
+const saveText=()=>syncState==='cloud'?'Записи зберігаються у твоєму особистому сховищі і видимі лише тобі.':'Записи зберігаються в цьому браузері на цьому пристрої.';
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+
+/* ---------- unlocking ---------- */
+function status(i){
+  const d=D[i];
+  if(S.done[d.id])return'done';
+  if(i===0||S.free)return'open';
+  const prev=S.done[D[i-1].id];
+  if(!prev)return'locked';
+  const t=today();
+  if(prev<t)return'open';
+  const n=Object.values(S.done).filter(x=>x===t).length;
+  return n<2?'open':'tomorrow';
+}
+const current=()=>{for(let i=0;i<D.length;i++){if(!S.done[D[i].id])return i}return -1};
+
+/* ---------- home ---------- */
+const SCENE=`<svg class="scene" viewBox="0 0 400 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><radialGradient id="mg"><stop offset="0" stop-color="#f6e7b8" stop-opacity=".35"/><stop offset="1" stop-color="#f6e7b8" stop-opacity="0"/></radialGradient>
+<radialGradient id="lg"><stop offset="0" stop-color="#f6d27a" stop-opacity=".7"/><stop offset="1" stop-color="#f6d27a" stop-opacity="0"/></radialGradient></defs>
+${Array.from({length:70},(_,i)=>{const x=(i*97)%400,y=(i*53)%330,r=i%7===0?1.6:.8;return`<circle cx="${x}" cy="${y}" r="${r}" fill="#f6e7b8" opacity="${.35+(i%5)/8}"/>`}).join('')}
+<path d="M66 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#d9b45a"/><path d="M350 260l2 6 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#d9b45a"/><path d="M40 300l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#d9b45a"/>
+<circle cx="318" cy="92" r="70" fill="url(#mg)"/><path d="M330 52a42 42 0 1 0 22 70a36 36 0 1 1 -22 -70z" fill="#f6e7b8"/>
+<path d="M0 470 Q120 420 230 450 T400 420 V640 H0z" fill="#26346a"/>
+<path d="M0 520 Q140 480 260 510 T400 500 V640 H0z" fill="#1f2b58"/>
+<g fill="#18214a"><rect x="268" y="388" width="88" height="70"/><path d="M262 392l14-40 14 40z M312 380l14-46 14 46z M340 392l12-34 12 34z"/><rect x="262" y="392" width="28" height="66"/><rect x="312" y="380" width="28" height="78"/><rect x="340" y="392" width="24" height="66"/></g>
+<g fill="#f6d27a"><rect x="272" y="410" width="5" height="9" rx="2"/><rect x="321" y="398" width="5" height="9" rx="2"/><rect x="331" y="398" width="5" height="9" rx="2"/><rect x="349" y="410" width="5" height="9" rx="2"/><rect x="298" y="418" width="5" height="9" rx="2"/><path d="M316 458v-16a8 8 0 0 1 16 0v16z"/></g>
+<path d="M324 458 C 300 500, 190 500, 210 560 S 160 620, 150 660" fill="none" stroke="#8a8676" stroke-width="22" stroke-linecap="round" opacity=".75"/>
+<path d="M324 458 C 300 500, 190 500, 210 560 S 160 620, 150 660" fill="none" stroke="#d9b45a" stroke-width="2" stroke-dasharray="5 7"/>
+<g><circle cx="120" cy="560" r="26" fill="url(#lg)"/><rect x="118.5" y="560" width="3" height="60" fill="#0f1533"/><rect x="113" y="550" width="14" height="16" rx="3" fill="#f6d27a" stroke="#0f1533" stroke-width="2"/></g>
+<g><circle cx="262" cy="518" r="20" fill="url(#lg)"/><rect x="261" y="518" width="2.4" height="44" fill="#0f1533"/><rect x="256" y="510" width="11" height="13" rx="3" fill="#f6d27a" stroke="#0f1533" stroke-width="2"/></g>
+<path d="M20 640 L50 540 L80 640z M370 640 L390 560 L410 640z" fill="#121a3c"/>
+</svg>`;
+
+function home(){
+  const c=current(),n=Object.keys(S.done).filter(k=>IDX[k]!=null).length,pct=Math.round(n/D.length*100);
+  let cta,line;
+  if(c<0){line='Мандрівку пройдено. Тепер карта живе разом з тобою.';cta=`<a class="cta" href="#karta-zhyve">Моя карта живе</a>`}
+  else{const st=status(c);
+    if(!S.start){line='23 зупинки, одна-дві практики на день.';cta=`<a class="cta" href="#day-1">Почати мандрівку</a>`}
+    else if(st==='open'){line=`Наступна зупинка: ${esc(D[c].t)}`;cta=`<a class="cta" href="#day-${c+1}">Продовжити · зупинка ${c+1}</a>`}
+    else{line=`Зупинка ${c+1} «${esc(D[c].t)}» відкриється завтра. А сьогодні відпочинь.`;cta=`<a class="cta ghost" href="#day-${c}">Повернутися до зупинки ${c}</a>`}}
+  let parts='',lastP=0,k=0;
+  D.forEach((d,i)=>{
+    if(d.p!==lastP){if(lastP)parts+='</div>';lastP=d.p;const P=PARTS[d.p];parts+=`<div class="part"><small>${P[0]}</small><h2>${P[1]}</h2><p>${P[2]}</p></div><div class="road">`;k=0}
+    const st=status(i);k++;
+    const tag=st==='open'&&S.start?'<span class="tag">ти тут</span>':st==='tomorrow'?'<span class="tag" style="background:var(--line);color:var(--ink)">завтра</span>':'';
+    parts+=`<div class="stop ${st}" style="${k%2?'':''}"><span class="dot" aria-hidden="true">${st==='done'?'✓':i+1}</span><button class="lab" data-go="${i}" ${st==='locked'||st==='tomorrow'?'aria-disabled="true"':''}><b>${esc(d.t)}</b><span>${esc(d.s)}</span>${tag?'<br>'+tag:''}</button></div>`;
+  });
+  parts+='</div>';
+  return `<header class="hero">${SCENE}<div class="in"><div class="kicker">мандрівний зошит</div><h1>Карта бажань</h1><p class="sub">практики, вправи і робочі аркуші, щоб почути себе і зібрати свою карту</p>
+  <div class="progress"><div style="display:flex;justify-content:space-between;font-size:15px"><span>Пройдено ${n} з ${D.length}</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div><small>${line}</small><br>${cta}</div></div>
+  <div class="author">Ірина Касьяненко · ArtCoach</div></header>
+  <div class="wrap">${parts}
+  <div class="castle"><svg viewBox="0 0 200 140" aria-hidden="true"><path d="M20 140 Q100 100 180 140z" fill="var(--line)"/><g fill="light-dark(#2a3563,#c9b98f)"><rect x="50" y="60" width="100" height="70"/><path d="M42 64l16-42 16 42z M92 54l16-50 16 50z M126 64l14-36 14 36z"/><rect x="42" y="64" width="32" height="66"/><rect x="92" y="54" width="32" height="76"/><rect x="126" y="64" width="28" height="66"/></g><g fill="#f0c95c"><rect x="54" y="80" width="6" height="10" rx="3"/><rect x="104" y="72" width="6" height="10" rx="3"/><rect x="136" y="82" width="6" height="10" rx="3"/><path d="M98 130v-18a10 10 0 0 1 20 0v18z"/></g></svg>
+  <p style="font-family:'Marck Script',cursive;font-size:26px;margin:4px 0">${c<0?'<a href="#karta-zhyve">Твоя карта живе</a>':'Замок чекає в кінці дороги'}</p></div>
+  <div class="foot"><p class="save" id="savest">${saveText()}</p>
+  <button data-act="export">Мої записи</button><button data-act="about">Про зошит</button><button data-act="settings">Налаштування</button></div></div>`;
+}
+
+/* ---------- blocks ---------- */
+const fld=(k,label,cls='')=>`${label?`<p class="q ${cls}">${esc(label)}</p>`:''}<textarea id="${esc(k)}" data-k="${esc(k)}" aria-label="${esc(label||'Відповідь')}">${esc(S.f[k]||'')}</textarea>`;
+function block(d,b,bi){
+  const id=d.id+':'+bi;
+  switch(b.k){
+  case'p':return`<p>${b.t}</p>`;
+  case'tip':return`<div class="tip"><h4>${b.t}</h4><p>${b.x}</p></div>`;
+  case'ul':return`<ul class="st">${b.a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+  case'h':return`<div class="h2" style="--c:${COL[b.ch]}"><h2>${b.t}</h2>${b.s?`<div class="script">${b.s}</div>`:''}</div>`;
+  case'ex':{
+    const sk=S.skip[id];
+    return`${b.pre?block(d,b.pre,bi+'p'):''}<section class="ex ${sk?'skipped':''}"><h3>Вправа «${b.n}»</h3><div class="meta"><span><b>Час:</b> ${b.time}</span><span><b>Знадобиться:</b> ${b.need}</span></div><div class="body">
+    <ol class="steps">${b.steps.map((s,si)=>{const k=id+':s'+si;return`<li class="${S.st[k]?'ok':''}"><button data-step="${k}" aria-pressed="${!!S.st[k]}" aria-label="Крок ${si+1}">${S.st[k]?'✓':si+1}</button><span>${s}</span></li>`}).join('')}</ol>
+    ${b.w?widget(b.w,d,id):''}
+    <div class="qs"><h4>Запитання до себе</h4>${b.qs.map((q,qi)=>fld(id+':q'+qi,q)).join('')}</div>
+    ${b.note?`<p class="note">${b.note}</p>`:''}${b.src?`<div class="src">${b.src}</div>`:''}
+    <div class="skipwrap"><button class="skip" data-skip="${id}">${sk?'Повернутися до вправи':'Пропустити цю вправу'}</button></div></div></section>`}
+  case'w':return widget(b.w,d,id,b);
+  }return'';
+}
+
+const hearts=()=>S.wishes.filter(w=>w.h&&!w.gone);
+const PALETTE=['#2b2a30','#6b4a3a','#c4455d','#e07a3f','#f0c95c','#8fb35a','#3f8f7a','#4a7fc1','#7a5ab0','#e7a5c0','#a8c8e8','#ffffff'];
+const FEELS=[['rad','радість','#f0c95c'],['strah','страх','#7a5ab0'],['sum','сум','#4a7fc1'],['zlist','злість','#c4455d'],['nizh','ніжність','#e7a5c0'],['spok','спокій','#8fb35a']];
+let pick=PALETTE[2],feelPick='rad';
+const ZONES=[['head','<circle cx="100" cy="38" r="24"/>'],['neck','<rect x="92" y="61" width="16" height="13"/>'],['chest','<path d="M64 80 Q100 70 136 80 L133 138 L67 138Z"/>'],['belly','<path d="M67 138 L133 138 L131 190 L69 190Z"/>'],['larm','<path d="M63 82 Q48 92 45 150 L41 200 L53 202 L59 150 L66 112Z"/>'],['rarm','<path d="M137 82 Q152 92 155 150 L159 200 L147 202 L141 150 L134 112Z"/>'],['lleg','<path d="M69 190 L99 190 L96 292 L76 292Z"/>'],['rleg','<path d="M101 190 L131 190 L124 292 L104 292Z"/>']];
+
+function widget(w,d,id,b={}){
+  switch(w){
+  case'checks':return`<div class="sheet"><h3>${b.t}</h3><ul class="checks">${b.a.map((x,i)=>{const k=id+':c'+i;return`<li><label><input type="checkbox" id="${k}" data-ck="${k}" ${S.st[k]?'checked':''}><span>${x}</span></label></li>`}).join('')}</ul></div>`;
+  case'steps':return`<div class="sheet"><h3>${b.t}</h3><ol class="steps">${b.a.map((s,si)=>{const k=id+':s'+si;return`<li class="${S.st[k]?'ok':''}"><button data-step="${k}" aria-pressed="${!!S.st[k]}" aria-label="Крок ${si+1}">${S.st[k]?'✓':si+1}</button><span>${s}</span></li>`}).join('')}</ol></div>`;
+  case'fields':return`<div class="sheet"><h3>${b.t}</h3>${b.a.map((x,i)=>`<div class="lbl">${x}</div>`+fld(id+':f'+i,'')).join('')}${b.date?`<div class="lbl">${b.date}</div><p>${S.start?fmt(S.start):fmt(today())}</p>`:''}</div>`;
+  case'circles':{const names=['сум','злість','страх','тривога','здивування','ніжність','радість','спокій','натхнення'];
+    return`<p class="cap">Обери колір і торкнися кола, щоб розфарбувати. Назви можна змінити на свої емоції.</p><div class="pal" role="group" aria-label="Палітра">${PALETTE.map(c=>`<button data-pal="${c}" class="${c===pick?'on':''}" style="background:${c}" aria-label="колір ${c}"></button>`).join('')}<button data-pal="" aria-label="стерти" style="background:repeating-linear-gradient(45deg,var(--paper) 0 5px,var(--line) 5px 7px)"></button></div>
+    <div class="circles">${names.map((n,i)=>{const c=S.circ[i]||{};return`<div class="cc"><button data-circ="${i}" style="${c.col?`background:${c.col};border-style:solid`:''}" aria-label="коло ${esc(c.n||n)}"></button><input type="text" id="circ-n-${i}" data-cn="${i}" value="${esc(c.n||n)}" aria-label="назва емоції"></div>`}).join('')}</div>
+    <div class="lbl" style="margin-top:14px">Коли я востаннє відчувала ці емоції і де вони в тілі</div>${fld(id+':circ','')}`}
+  case'body':return`<div class="sheet" style="--c:${COL[3]}"><h3>✎ Аркуш «Карта почуттів у тілі»</h3><p>Обери колір для радості, страху, суму, злості, ніжності та спокою. Розфарбуй ті місця на фігурці, де кожне з цих почуттів живе в тобі найчастіше.</p>
+    <div class="feel" role="radiogroup">${FEELS.map(([k,n,c])=>`<label class="${k===feelPick?'on':''}"><input type="radio" name="feel" value="${k}" data-feel="${k}" ${k===feelPick?'checked':''}><input type="color" id="feelc-${k}" data-feelc="${k}" value="${S.feel[k]||c}" aria-label="колір: ${n}">${n}</label>`).join('')}<label><input type="radio" name="feel" value="" data-feel="" ${!feelPick?'checked':''}>стерти</label></div>
+    <svg class="body-svg" viewBox="0 0 200 300" role="img" aria-label="Фігурка людини">${ZONES.map(([z,sh])=>{const f=S.body[z];const col=f?(S.feel[f]||FEELS.find(x=>x[0]===f)[2]):'var(--paper)';return sh.replace(/^<(\w+)/,`<$1 data-z="${z}" fill="${col}"`)}).join('')}</svg>
+    <p class="cap" style="text-align:center;font-style:italic">де в мені живуть мої почуття?</p><div class="lbl">Що я помітила:</div>${fld(id+':body','')}</div>`;
+  case'gallery':return`<div class="sheet"><h3>✎ Аркуш «Галерея року»</h3>${MONTHS.map((m,mi)=>{const ks=['Важливі події','Вдячна за','План і що вийшло','Досягнення'];const filled=ks.filter((x,j)=>S.f[`gal:${mi}:${j}`]).length;return`<details class="m"><summary>${m}<small>${filled?filled+' з 4':''}</small></summary>${ks.map((x,j)=>`<span class="fl">${x}</span>`+fld(`gal:${mi}:${j}`,'')).join('')}</details>`}).join('')}</div>`;
+  case'awards':return`<div class="sheet"><h3>Мої нагороди</h3>${[0,1,2,3,4,5,6].map(i=>`<div class="sq" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)"><input type="text" id="aw-n-${i}" data-k="aw:n${i}" value="${esc(S.f['aw:n'+i]||'')}" placeholder="Номінація ${i+1}" aria-label="Номінація ${i+1}"><input type="text" id="aw-w-${i}" data-k="aw:w${i}" value="${esc(S.f['aw:w'+i]||'')}" placeholder="Переможниця" aria-label="Переможець ${i+1}"></div>`).join('')}</div>`;
+  case'fairy':{const st=[['Героїня','хто я в цій казці'],['Дорога','куди я йду'],['Тінь','що мене лякає'],['Помічник','хто або що мене підтримує'],['Замок','що чекає в кінці'],['Дар','що я несу з собою']];
+    return`<div class="sheet"><h3>Шість зупинок моєї казки</h3>${st.map(([a,s],i)=>`<div class="lbl">${i+1}. ${a} <span class="cap" style="font-family:Lora">${s}</span></div>`+fld('fairy:'+i,'')).join('')}<div class="lbl" style="font-size:26px">Жила-була…</div>${fld('fairy:tale','')}</div>`}
+  case'letter':return`<div class="sheet" style="--c:${COL[9]}"><h3>Лист від мене через рік</h3><p class="cap">Відкрити: ${fmt(addDays(S.start||today(),365))}</p><div class="lbl">Моя люба…</div>${fld('letter','')}</div>`;
+  case'wishes':{const n=S.wishes.filter(w=>!w.gone).length;
+    return`${timerHTML()}<div class="sheet"><h3>✎ Аркуш «100 бажань»</h3><div class="row"><span class="count">${n}</span><span class="cap">з 100 · сердечком познач ті, від яких теплішає</span></div>
+    <form class="wadd" data-form="wish"><input type="text" id="wish-new" placeholder="Я хочу…" aria-label="Нове бажання" autocomplete="off"><button class="btn sm" type="submit">Додати</button></form>
+    <ol class="wl">${S.wishes.filter(w=>!w.gone).map(w=>`<li><span>${esc(w.t)}</span><button class="ib ${w.h?'on':''}" data-heart="${w.id}" aria-pressed="${!!w.h}" aria-label="сердечко">${w.h?'♥':'♡'}</button><button class="ib" data-del="${w.id}" aria-label="видалити">×</button></li>`).join('')}</ol></div>`}
+  case'tag':{const hs=hearts();if(!hs.length)return noHearts();
+    return`<div class="sheet"><h3>Мої бажання з сердечком</h3>${hs.map(w=>`<div class="tw"><p>${esc(w.t)}</p><div class="seg" role="group">${['моє','чуже','не знаю'].map(t=>`<button data-tag="${w.id}" data-v="${t}" class="${w.tag===t?'on':''}" aria-pressed="${w.tag===t}">${t}</button>`).join('')}</div>${w.tag==='чуже'?`<input type="text" id="voice-${w.id}" data-wf="${w.id}" data-f="voice" value="${esc(w.voice||'')}" placeholder="Чий це голос?" aria-label="Чий це голос">`:''}</div>`).join('')}</div>`}
+  case'feelw':{const hs=hearts().filter(w=>w.tag==='не знаю');if(!hs.length)return`<p class="note">Тут з’являться бажання з позначкою «не знаю». Якщо таких немає, просто подивися на свої почуття.</p>`;
+    return`<div class="sheet"><h3>Коли це в мене буде, я відчуватиму…</h3>${hs.map(w=>`<div class="tw"><p>${esc(w.t)}</p><input type="text" id="feel-${w.id}" data-wf="${w.id}" data-f="feel" value="${esc(w.feel||'')}" placeholder="я відчуватиму…" aria-label="почуття"><input type="text" id="way-${w.id}" data-wf="${w.id}" data-f="way" value="${esc(w.way||'')}" placeholder="ще один спосіб прийти до цього почуття" aria-label="інший спосіб"></div>`).join('')}</div>`}
+  case'terezi':return tereziHTML();
+  case'top3':{const t=top3();return t.length?`<div class="sheet"><h3>Мої три головні бажання</h3><ol class="rank">${t.map(w=>`<li class="top">${esc(w.t)}</li>`).join('')}</ol></div>`:`<p class="note">Тут будуть три бажання-переможці з вправи «Терези».</p>`}
+  case'squares':{const hs=hearts();const opts=SPH.filter(s=>s[0]!=='me');
+    const grid=SPH.slice(0,9).map(s=>{if(s[0]==='me')return`<div class="me"><div><svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><g stroke="#c9952e" stroke-width="2">${[0,45,90,135,180,225,270,315].map(a=>`<line x1="22" y1="22" x2="${22+20*Math.cos(a*Math.PI/180)}" y2="${22+20*Math.sin(a*Math.PI/180)}"/>`).join('')}</g><circle cx="22" cy="22" r="11" fill="#f3cf74" stroke="#c9952e"/></svg><h5>Я</h5><small>моє щасливе фото</small></div></div>`;
+      const ws=hs.filter(w=>w.sq===s[0]);return`<div style="border-color:${s[3]};background:color-mix(in srgb,${s[3]} 10%,var(--card))"><h5 style="color:${s[3]}">${s[1]}</h5><ul>${ws.map(w=>`<li>${S.goal===w.id?'★ ':''}${esc(w.t)}</li>`).join('')}</ul></div>`}).join('');
+    const fr=hs.filter(w=>w.sq==='vid');
+    return`<div class="grid9">${grid}</div><div class="frame9">Відпочинок і подорожі <span class="cap" style="font-family:Lora;font-weight:400">рамка для всієї карти</span>${fr.length?'<br><span style="font-family:Lora;font-weight:400;font-size:14px">'+fr.map(w=>esc(w.t)).join(' · ')+'</span>':''}</div>
+    ${hs.length?`<h4 class="lbl" style="margin-top:16px">Куди йде кожне бажання</h4>${hs.map(w=>`<div class="sq"><span>${S.goal===w.id?'★ ':''}${esc(w.t)}</span><select id="sq-${w.id}" data-sq="${w.id}" aria-label="сфера"><option value="">обери сферу</option>${opts.map(o=>`<option value="${o[0]}" ${w.sq===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>`).join('')}
+    <div class="row" style="margin-top:12px"><label for="goalsel" class="cap">Зірочка для головної цілі:</label><select id="goalsel" data-goal="1" style="max-width:320px"><option value="">—</option>${hs.map(w=>`<option value="${w.id}" ${S.goal===w.id?'selected':''}>${esc(w.t)}</option>`).join('')}</select></div>`:noHearts()}`}
+  case'sphq':return`<div class="sheet"><h3>Запитання до кожного квадрата</h3>${SPH.filter(s=>s[4]).map(s=>`<details class="m"><summary style="color:${s[3]}">${s[1]}<small>${S.f['sph:'+s[0]]?'✓':''}</small></summary>${fld('sph:'+s[0],s[4])}</details>`).join('')}</div>`;
+  case'months':return`<div class="months">${MONTHS.map((m,i)=>`<div class="mo"><h4>${m}</h4><span class="cap">головна ціль</span><input type="text" id="mo-g-${i}" data-k="mo:g${i}" value="${esc(S.f['mo:g'+i]||'')}" aria-label="${m}: головна ціль"><span class="cap" style="display:block;margin-top:8px">ще</span><textarea id="mo-m-${i}" data-k="mo:m${i}" aria-label="${m}: ще">${esc(S.f['mo:m'+i]||'')}</textarea></div>`).join('')}</div>`;
+  case'rules':return`<ul class="st"><li><b>Позитивно і ясно.</b> Яскраво, конкретно, але без жорсткості.</li><li><b>У теперішньому часі.</b> Ніби вже є: «Я живу у світлій квартирі з балконом».</li><li><b>Без «не».</b> Замість «Я не хворію» краще «Я почуваюся бадьорою і сильною».</li><li><b>Приємно для тебе і близьких.</b> Бажання тішить, а не тисне.</li><li><b>Безпечно.</b> Воно не шкодить ні тобі, ні іншим.</li><li><b>Від себе і про себе.</b> Ти не можеш вирішити за інших, але можеш написати, що відчуваєш ти: «Я радію, що в нашій родині тепло».</li></ul>
+    <div class="scroll"><table><thead><tr><th>Замість</th><th>Краще</th></tr></thead><tbody><tr><td>Хочу схуднути</td><td>Я з задоволенням рухаюся щодня і люблю своє тіло</td></tr><tr><td>Не сваритися з чоловіком</td><td>Ми з чоловіком говоримо спокійно і чуємо одне одного</td></tr><tr><td>Багато грошей</td><td>Я заробляю 50 000 грн на місяць улюбленою справою</td></tr><tr><td>Нарешті відпочити</td><td>Я проводжу тиждень біля моря влітку</td></tr></tbody></table></div>`;
+  case'reform':{const hs=hearts().filter(w=>w.tag!=='чуже');if(!hs.length)return'';
+    return`<div class="sheet"><h3>Переформулюю свої бажання</h3><p class="cap">Перепиши бажання з сердечком так, ніби вони вже є. Саме ці слова підуть на карту.</p>${hs.map(w=>`<div class="tw"><p>${esc(w.t)}</p><input type="text" id="re-${w.id}" data-wf="${w.id}" data-f="re" value="${esc(w.re||'')}" placeholder="Я…" aria-label="нове формулювання"></div>`).join('')}</div>`}
+  case'sample':return`<div class="sample" aria-label="Так може виглядати готова карта">${['#e9c9a0','#e7c3cf','#f2d6d6','#c9dcc8','sun','#e5d3ec','#c4cde8','#cfd6e0','#c9e0e3'].map((c,i)=>c==='sun'?'<div class="sun"></div>':`<div style="--r:${[-3,2,-2,3,0,-3,2,-2,3][i]}deg;--b:${c}"><i></i></div>`).join('')}</div><p class="cap" style="text-align:center;font-style:italic">Так може виглядати готова карта</p>`;
+  case'woop':{const t=top3();const list=t.length?t:[{id:'x1',t:''},{id:'x2',t:''},{id:'x3',t:''}];
+    return`<div class="road4"><div><i>1</i><b>Бажання</b><br>Чого я хочу?</div><div><i>2</i><b>Результат</b><br>Як це буде?</div><div><i>3</i><b>Перешкода</b><br>Що мені заважає?</div><div><i>4</i><b>План</b><br>Якщо…, то я…</div></div>
+    ${list.map((w,i)=>`<div class="woop"><h4>${i+1}. ${w.t?esc(w.t):'Головне бажання'}</h4>${[['Бажання. Одним реченням.'],['Результат. Уяви якнайяскравіше, як буде, коли воно здійсниться.'],['Перешкода. Що всередині мене може заважати? Звичка, страх, утома.'],['План. «Якщо з’явиться [перешкода], то я зроблю [дію]».']].map((q,j)=>fld(`woop:${i}:${j}`,q[0])).join('')}</div>`).join('')}`}
+  case'rhythm':return`<div class="rhythm"><div><b>Щодня</b>погляд на карту і один крок</div><div><b>Щотижня</b>10 хвилин зі щоденником</div><div><b>Щомісяця</b>перевірка всієї карти</div><div><b>Раз на рік</b>підсумки і нова карта</div></div>
+    <ul class="st"><li>Щодня: погляд на карту і одна думка чи крок на сьогодні.</li><li>Щотижня: 10 хвилин зі щоденником. Що я зробила? Що далі?</li><li>Щомісяця: звір із планом по місяцях і з картою цілком.</li><li>Наприкінці року: галерея року, нагороди і, можливо, нова карта.</li></ul>`;
+  case'stars':{const hs=hearts();if(!hs.length)return noHearts();
+    return`<ul class="wl stars">${hs.map(w=>{const s=S.stars[w.id];return`<li><span>${s&&s.d?'★ ':''}${esc(w.re||w.t)}${s&&s.d?` <span class="d">${fmt(s.d)}</span>`:''}${s&&s.bye?' <span class="d">прибрано з подякою</span>':''}</span><button class="ib ${s&&s.d?'on':''}" style="${s&&s.d?'color:#c9952e':''}" data-star="${w.id}" aria-pressed="${!!(s&&s.d)}" aria-label="здійснилося">${s&&s.d?'★':'☆'}</button><button class="ib" data-bye="${w.id}" aria-label="прибрати з подякою" title="прибрати з подякою">${s&&s.bye?'↺':'✿'}</button></li>`}).join('')}</ul><p class="cap">☆ здійснилося · ✿ перестало бути моїм, прибираю з подякою</p>`}
+  case'avoid':return`<ul class="st"><li><b>Робити карту на емоційному дні.</b> Перенеси на день, коли є сили.</li><li><b>Клеїти чужі бажання.</b> Перевір їх вправою «Своє чи чуже».</li><li><b>Лише мріяти.</b> Карта підтримує, а кроки робиш ти.</li><li><b>Переповнити карту.</b> 15–25 образів достатньо.</li><li><b>Сварити себе за терміни.</b> Термін — це орієнтир, а не вирок.</li><li><b>Чекати, що буде точно як на картинці.</b> Іноді життя приносить інше, і воно пасує навіть краще.</li></ul>`;
+  case'tolive':return`<div class="tip"><h4>Далі карта живе</h4><p>Звірки щомісяця, зірочки здійсненого і розмова з собою через місяць, пів року і наприкінці року чекають на сторінці «Моя карта живе». Вона відкривається після цієї зупинки.</p></div>`;
+  }return'';
+}
+const noHearts=()=>`<p class="note">Тут з’являться бажання, які ти позначила сердечком у вправі «Сто бажань у три раунди» (зупинка ${IDX.sto+1}).</p>`;
+
+/* timer */
+let T={left:600,len:600,run:false,iv:0,lab:'Раунд 1'};
+const PRE=[['Раунд 1',600],['Перерва',180],['Раунд 2',600],['Перерва',180],['Раунд 3',600]];
+const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+const timerHTML=()=>`<div class="timer ${T.left===0?'ring':''}" id="timer"><span class="t" id="tt" aria-live="polite">${T.left===0?'Час!':mmss(T.left)}</span><div class="seg">${PRE.map((p,i)=>`<button data-pre="${i}" class="${T.lab===p[0]&&T.len===p[1]&&T.pi===i?'on':''}">${p[0]}</button>`).join('')}</div><button class="btn sm" data-act="tgo">${T.run?'Пауза':'Старт'}</button></div>`;
+function tick(){T.left=Math.max(0,T.left-1);const e=document.getElementById('tt');if(e)e.textContent=T.left?mmss(T.left):'Час!';if(!T.left){clearInterval(T.iv);T.run=false;const t=document.getElementById('timer');if(t){t.classList.add('ring');t.querySelector('[data-act=tgo]').textContent='Старт'}}}
+
+/* terezi */
+function top3(){const ten=S.ten.map(id=>S.wishes.find(w=>w.id===id)).filter(Boolean);if(ten.length<2)return[];const total=ten.length*(ten.length-1)/2;if(Object.keys(S.wins).length<total)return[];return ranking(ten).slice(0,3).map(r=>r.w)}
+function ranking(ten){return ten.map((w,i)=>({w,i,s:Object.values(S.wins).filter(x=>x===w.id).length})).sort((a,b)=>b.s-a.s||a.i-b.i)}
+function pairs(n){const a=[];for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)a.push([i,j]);return a}
+function tereziHTML(){
+  const hs=hearts();if(hs.length<2)return noHearts();
+  const ten=S.ten.map(id=>S.wishes.find(w=>w.id===id)).filter(Boolean);
+  if(!S.tenOk){return`<div class="sheet"><h3>✎ Обери до десяти найважливіших</h3><p class="cap">Обрано ${ten.length} з 10</p><ul class="checks">${hs.map(w=>`<li><label><input type="checkbox" id="ten-${w.id}" data-ten="${w.id}" ${S.ten.includes(w.id)?'checked':''} ${!S.ten.includes(w.id)&&S.ten.length>=10?'disabled':''}><span>${esc(w.t)}</span></label></li>`).join('')}</ul><button class="btn" data-act="tenok" ${ten.length<2?'disabled':''}>Зважувати</button></div>`}
+  const ps=pairs(ten.length),k=p=>ten[p[0]].id+'|'+ten[p[1]].id,next=ps.find(p=>!S.wins[k(p)]),doneN=ps.filter(p=>S.wins[k(p)]).length;
+  if(next){return`<div class="sheet"><h3>✎ Терези</h3><p class="cap">Пара ${doneN+1} з ${ps.length}</p><div class="bar" style="background:var(--line)"><i style="width:${doneN/ps.length*100}%;background:var(--c)"></i></div><p class="q" style="text-align:center">Якби я могла отримати тільки одне з двох, що б я обрала?</p><div class="pair"><button data-win="${k(next)}" data-w="${ten[next[0]].id}">${esc(ten[next[0]].t)}</button><button data-win="${k(next)}" data-w="${ten[next[1]].id}">${esc(ten[next[1]].t)}</button></div><div class="row">${doneN?'<button class="btn sm alt" data-act="tundo">Назад</button>':''}<button class="btn sm alt" data-act="tenedit">Змінити десятку</button></div></div>`}
+  return`<div class="sheet"><h3>✎ Мої бажання за балами</h3><ol class="rank">${ranking(ten).map((r,i)=>`<li class="${i<3?'top':''}">${esc(r.w.t)}<b>${r.s} ${r.s===1?'бал':r.s>1&&r.s<5?'бали':'балів'}</b></li>`).join('')}</ol><p class="note">Перші три — твої головні бажання року.</p><div class="row"><button class="btn sm alt" data-act="treset">Зважити ще раз</button><button class="btn sm alt" data-act="tenedit">Змінити десятку</button></div></div>`;
+}
+
+/* ---------- day page ---------- */
+function day(i){
+  const d=D[i],st=status(i),c=COL[d.ch];
+  if(st==='locked'||st==='tomorrow'){return`<div style="--c:${c}"><div class="dayhead"><div class="wrap"><div class="top"><a class="back" href="#" style="display:inline-flex;align-items:center;text-decoration:none">← Дорога</a><span class="n">зупинка ${i+1}</span></div><h1>${d.t}</h1></div></div><main class="day wrap"><p>${st==='tomorrow'?'Ця зупинка відкриється завтра. Бажання люблять, коли їм дають трохи часу дозріти.':'Спершу пройди попередні зупинки. Дорога йде по черзі.'}</p><a class="btn" href="#">До дороги</a></main></div>`}
+  let fin;
+  if(S.done[d.id]){const ni=i+1<D.length?status(i+1):null;fin=`<p class="done">Зупинку пройдено ${fmt(S.done[d.id])}.</p>${i+1<D.length?(ni==='open'?`<a class="btn" href="#day-${i+2}">Далі: ${esc(D[i+1].t)}</a>`:`<p>Наступна зупинка «${esc(D[i+1].t)}» відкриється завтра.</p>`):`<a class="btn" href="#karta-zhyve">Моя карта живе</a>`}<br><button class="btn alt sm" data-act="undone" data-i="${i}">Позначити як непройдену</button>`}
+  else fin=`<button class="btn" data-act="done" data-i="${i}">Завершити зупинку</button><p class="cap">Не обов’язково заповнювати все. Записи можна доповнити пізніше.</p>`;
+  return`<div style="--c:${c}"><div class="dayhead"><div class="wrap"><div class="top"><a class="back" href="#" style="display:inline-flex;align-items:center;text-decoration:none">← Дорога</a><span class="n">зупинка ${i+1} з ${D.length}</span></div><h1>${d.t}</h1><div class="s">${d.s}</div><span class="chip">${PARTS[d.p][1]}</span></div></div>
+  <main class="day wrap">${d.b.map((b,bi)=>block(d,b,bi)).join('')}<div class="finish">${fin}</div></main></div>`;
+}
+
+/* ---------- living map ---------- */
+function living(){
+  const c=COL[18],fin=S.finish||today();
+  const groups=[['Через місяць',30,['Що вже почало змінюватися?','До якого бажання я зробила найбільше кроків?','Яке бажання я обходжу стороною? Що мене зупиняє?','Чи всі бажання на карті досі мої?']],['Через пів року',182,['Які зірочки вже з’явилися?','Що мені допомагає, а що заважає?','Що я хочу змінити на карті?']],['Наприкінці року',365,['Які бажання справдилися? Як саме це сталося?','Які змінилися або пішли? Що я про це думаю?','Що я дізналася про себе за цей рік?','Що я скажу собі, відкриваючи лист-капсулу?']]];
+  return`<div style="--c:${c}"><div class="dayhead"><div class="wrap"><div class="top"><a class="back" href="#" style="display:inline-flex;align-items:center;text-decoration:none">← Дорога</a><span class="n">частина третя</span></div><h1>Моя карта живе</h1><div class="s">щоб вона не стала просто картинкою на стіні</div></div></div>
+  <main class="day wrap">
+  <div class="h2" style="border:0;padding:0;margin-top:0;--c:${COL[17]}"><h2>Зірочки здійсненого</h2></div>${widget('stars')}
+  <div class="h2"><h2>Перевірка раз на місяць</h2><div class="script">робочий аркуш</div></div>
+  <form class="sheet" data-form="ci">${[['Що змінилося за місяць?'],['Мої кроки'],['Що заважало і що допомогло'],['Що здійснилося'],['Що я хочу змінити на карті']].map((q,j)=>`<div class="lbl">${q[0]}</div><textarea id="ci-${j}" data-k="ci:${j}" aria-label="${q[0]}">${esc(S.f['ci:'+j]||'')}</textarea>`).join('')}<button class="btn" type="submit">Зберегти звірку</button></form>
+  ${S.checkins.slice().reverse().map(x=>`<div class="ci"><h5>Звірка ${fmt(x.d)}</h5>${['Що змінилося','Мої кроки','Що заважало і що допомогло','Що здійснилося','Що змінити на карті'].map((l,j)=>x.a[j]?`<p><b>${l}:</b> ${esc(x.a[j])}</p>`:'').join('')}</div>`).join('')}
+  <div class="h2"><h2>Від бажання до плану</h2><div class="script">для будь-якого нового бажання</div></div>
+  <div class="sheet">${['1. Моє бажання','2. Найкращий результат: як це буде','3. Перешкода всередині мене','4. Мій план: якщо…, то я…'].map((q,j)=>`<div class="lbl">${q}</div>`+fld('plan:'+j,'')).join('')}</div>
+  <div class="h2"><h2>Розмова з собою</h2><div class="script">запитання на весь рік</div></div>
+  ${groups.map(([t,dd,qs],g)=>`<div class="sheet"><h3>${t} <span class="cap" style="font-family:Lora">· приблизно ${fmt(addDays(fin,dd))}</span></h3>${qs.map((q,qi)=>fld(`talk:${g}:${qi}`,q)).join('')}</div>`).join('')}
+  <div class="tip"><h4>Коли карта відслужила</h4><p>Перечитай її, порадій зірочкам і запиши висновки. Потім збережи її в архіві спогадів або акуратно попрощайся з нею. Як тобі тепліше. І починай нову мандрівку з галереї року.</p></div>
+  <div class="h2"><h2 class="script" style="font-size:40px">Наостанок</h2></div>
+  <p>Карта бажань — це не про те, щоб усе вийшло ідеально. Це про те, щоб знайти час почути себе, погратися і дозволити собі хотіти.</p>
+  <p>Якщо тобі хочеться пройти цю мандрівку не наодинці, а з підтримкою, напиши мені в Instagram <a href="https://instagram.com/irina_artcouch_psy">@irina_artcouch_psy</a>. Домовимося про консультацію, і разом подивимося на твої бажання через образи й метафоричні карти.</p>
+  <p class="script" style="font-size:30px;text-align:right">Ваша Ірина ArtCoach</p>
+  </main></div>`;
+}
+
+/* ---------- export ---------- */
+function exportText(){
+  const out=['КАРТА БАЖАНЬ · мої записи',S.start?'Почала мандрівку: '+fmt(S.start):'',''];
+  const add=(l,v)=>{if(v&&String(v).trim())out.push(l?l+'\n'+v.trim()+'\n':v.trim()+'\n')};
+  D.forEach((d,i)=>{
+    const start=out.length;out.push(`— ${i+1}. ${d.t} —`);
+    d.b.forEach((b,bi)=>{const id=d.id+':'+bi;
+      if(b.k==='ex'){b.qs.forEach((q,qi)=>add(q,S.f[id+':q'+qi]));if(b.w==='circles')add('Емоції в колах',S.f[id+':circ'])}
+      if(b.k==='w'&&b.w==='fields')b.a.forEach((x,fi)=>add(x,S.f[id+':f'+fi]));
+      if(b.k==='w'&&b.w==='body')add('Карта почуттів у тілі',S.f[id+':body']);
+      const w=b.w;
+      if(w==='gallery')MONTHS.forEach((m,mi)=>{const v=['Важливі події','Вдячна за','План і що вийшло','Досягнення'].map((x,j)=>S.f[`gal:${mi}:${j}`]?x+': '+S.f[`gal:${mi}:${j}`]:'').filter(Boolean).join('\n');add(m,v)});
+      if(w==='awards')add('Нагороди року',[0,1,2,3,4,5,6].map(j=>S.f['aw:n'+j]?S.f['aw:n'+j]+' — '+(S.f['aw:w'+j]||''):'').filter(Boolean).join('\n'));
+      if(w==='fairy'){['Героїня','Дорога','Тінь','Помічник','Замок','Дар'].forEach((x,j)=>add(x,S.f['fairy:'+j]));add('Жила-була…',S.f['fairy:tale'])}
+      if(b.pre&&b.pre.w==='letter')add('Лист від мене через рік',S.f.letter);
+      if(w==='wishes')add('Сто бажань',S.wishes.filter(x=>!x.gone).map((x,j)=>`${j+1}. ${x.t}${x.h?' ♥':''}${x.tag?' ('+x.tag+')':''}`).join('\n'));
+      if(w==='feelw')add('Що я насправді хочу відчути',hearts().filter(x=>x.feel).map(x=>`${x.t}: ${x.feel}${x.way?' / '+x.way:''}`).join('\n'));
+      if(w==='terezi'){const t=S.ten.map(id=>S.wishes.find(x=>x.id===id)).filter(Boolean);if(top3().length)add('Терези',ranking(t).map((r,j)=>`${j+1}. ${r.w.t} — ${r.s}`).join('\n'))}
+      if(w==='squares')add('Дев’ять квадратів',SPH.filter(s=>s[0]!=='me').map(s=>{const ws=hearts().filter(x=>x.sq===s[0]);return ws.length?s[1]+': '+ws.map(x=>x.t).join('; '):''}).filter(Boolean).join('\n'));
+      if(w==='sphq')SPH.forEach(s=>add(s[1],S.f['sph:'+s[0]]));
+      if(w==='months')MONTHS.forEach((m,j)=>add(m,[S.f['mo:g'+j],S.f['mo:m'+j]].filter(Boolean).join('\n')));
+      if(w==='reform')add('Мої формулювання',hearts().filter(x=>x.re).map(x=>x.re).join('\n'));
+      if(w==='woop')[0,1,2].forEach(j=>add('WOOP '+(j+1),['Бажання','Результат','Перешкода','План'].map((x,q)=>S.f[`woop:${j}:${q}`]?x+': '+S.f[`woop:${j}:${q}`]:'').filter(Boolean).join('\n')));
+    });
+    if(out.length===start+1)out.pop();
+  });
+  const st=hearts().filter(w=>S.stars[w.id]&&S.stars[w.id].d);if(st.length)add('★ Здійснилося',st.map(w=>`${w.re||w.t} — ${fmt(S.stars[w.id].d)}`).join('\n'));
+  S.checkins.forEach(x=>add('Звірка '+fmt(x.d),x.a.filter(Boolean).join('\n')));
+  ['plan:0','plan:1','plan:2','plan:3'].forEach(k=>add('',S.f[k]));
+  return out.join('\n');
+}
+
+/* ---------- dialogs ---------- */
+const dlg=document.getElementById('dlg');
+function modal(html){dlg.innerHTML=html;try{dlg.showModal()}catch(e){dlg.setAttribute('open','')}}
+const toast=t=>{const e=document.getElementById('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2200)};
+let downloads=null;
+
+/* ---------- router ---------- */
+const app=document.getElementById('app');
+function render(keep){
+  const h=location.hash.slice(1);let html;
+  const m=h.match(/^day-(\d+)$/);
+  if(m&&D[m[1]-1])html=day(m[1]-1);
+  else if(h==='karta-zhyve')html=current()<0||S.free?living():`<div class="wrap" style="padding:40px 18px"><p>Ця сторінка відкриється, коли ти пройдеш усі зупинки.</p><a class="btn" style="--c:${COL[1]}" href="#">До дороги</a></div>`;
+  else html=home();
+  const y=scrollY;app.innerHTML=html;
+  app.querySelectorAll('textarea').forEach(grow);
+  if(keep)scrollTo(0,y);
+}
+const grow=t=>{t.style.height='auto';t.style.height=Math.max(76,t.scrollHeight+2)+'px'};
+addEventListener('hashchange',()=>{render();scrollTo(0,0)});
+
+/* ---------- events ---------- */
+app.addEventListener('input',e=>{
+  const t=e.target,k=t.dataset.k;
+  if(t.tagName==='TEXTAREA')grow(t);
+  if(k!=null){S.f[k]=t.value;save();return}
+  if(t.dataset.cn!=null){const i=t.dataset.cn;S.circ[i]=Object.assign({},S.circ[i],{n:t.value});save();return}
+  if(t.dataset.wf){const w=S.wishes.find(x=>x.id===t.dataset.wf);if(w){w[t.dataset.f]=t.value;save()}return}
+  if(t.dataset.feelc){S.feel[t.dataset.feelc]=t.value;save();app.querySelectorAll('[data-z]').forEach(z=>{if(S.body[z.dataset.z]===t.dataset.feelc)z.setAttribute('fill',t.value)})}
+});
+app.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.ck){S.st[t.dataset.ck]=t.checked;save();return}
+  if(t.dataset.feel!=null){feelPick=t.dataset.feel;app.querySelectorAll('.feel label').forEach(l=>l.classList.toggle('on',l.querySelector('[data-feel]')===t));return}
+  if(t.dataset.sq){const w=S.wishes.find(x=>x.id===t.dataset.sq);w.sq=t.value;save();render(true);return}
+  if(t.dataset.goal){S.goal=t.value||null;save();render(true);return}
+  if(t.dataset.ten){const id=t.dataset.ten;if(t.checked){if(S.ten.length<10)S.ten.push(id)}else S.ten=S.ten.filter(x=>x!==id);S.wins={};save();render(true);return}
+});
+app.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target.dataset.form;
+  if(f==='wish'){const inp=document.getElementById('wish-new'),v=inp.value.trim();if(!v)return;S.wishes.push({id:'w'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),t:v});save();render(true);const n=document.getElementById('wish-new');if(n)n.focus();return}
+  if(f==='ci'){const a=[0,1,2,3,4].map(j=>(S.f['ci:'+j]||'').trim());if(!a.some(Boolean)){toast('Спершу запиши хоча б одну відповідь');return}S.checkins.push({d:today(),a});[0,1,2,3,4].forEach(j=>delete S.f['ci:'+j]);save(true);render(true);toast('Звірку збережено')}
+});
+app.addEventListener('click',async e=>{
+  const t=e.target.closest('button,[data-z]');if(!t)return;const ds=t.dataset;
+  if(ds.go!=null){const i=+ds.go,st=status(i);if(st==='locked'){toast('Дорога йде по черзі');return}if(st==='tomorrow'){toast('Ця зупинка відкриється завтра');return}location.hash='day-'+(i+1);return}
+  if(ds.step){S.st[ds.step]=!S.st[ds.step];save();const li=t.parentElement;li.classList.toggle('ok',S.st[ds.step]);t.setAttribute('aria-pressed',S.st[ds.step]);t.textContent=S.st[ds.step]?'✓':[...li.parentElement.children].indexOf(li)+1;return}
+  if(ds.skip){S.skip[ds.skip]=!S.skip[ds.skip];save();render(true);return}
+  if(ds.pal!=null){pick=ds.pal;app.querySelectorAll('[data-pal]').forEach(b=>b.classList.toggle('on',b===t));return}
+  if(ds.circ!=null){const i=ds.circ;S.circ[i]=Object.assign({},S.circ[i],{col:pick});save();t.style.background=pick||'';t.style.borderStyle=pick?'solid':'dotted';return}
+  if(ds.z){if(feelPick)S.body[ds.z]=feelPick;else delete S.body[ds.z];save();t.setAttribute('fill',feelPick?(S.feel[feelPick]||FEELS.find(x=>x[0]===feelPick)[2]):'var(--paper)');return}
+  if(ds.heart){const w=S.wishes.find(x=>x.id===ds.heart);w.h=!w.h;save();t.classList.toggle('on',w.h);t.textContent=w.h?'♥':'♡';t.setAttribute('aria-pressed',w.h);return}
+  if(ds.del){const w=S.wishes.find(x=>x.id===ds.del);w.gone=true;S.ten=S.ten.filter(x=>x!==w.id);save();render(true);toast('Бажання прибрано');return}
+  if(ds.tag){const w=S.wishes.find(x=>x.id===ds.tag);w.tag=w.tag===ds.v?null:ds.v;save();render(true);return}
+  if(ds.win){S.wins[ds.win]=ds.w;S.lastWin=(S.lastWin||[]).concat(ds.win);save();render(true);return}
+  if(ds.star){const s=S.stars[ds.star]||{};s.d=s.d?null:today();S.stars[ds.star]=s;save();render(true);if(s.d)toast('Ще одна зірочка!');return}
+  if(ds.bye){const s=S.stars[ds.bye]||{};s.bye=!s.bye;S.stars[ds.bye]=s;save();render(true);return}
+  if(ds.pre!=null){const p=PRE[ds.pre];clearInterval(T.iv);T={left:p[1],len:p[1],run:false,lab:p[0],pi:+ds.pre};document.getElementById('timer').outerHTML=timerHTML();return}
+  const a=ds.act;if(!a)return;
+  if(a==='tgo'){if(T.run){clearInterval(T.iv);T.run=false}else{if(!T.left)T.left=T.len;T.run=true;T.iv=setInterval(tick,1000)}document.getElementById('timer').outerHTML=timerHTML();return}
+  if(a==='tenok'){S.tenOk=true;save();render(true);return}
+  if(a==='tenedit'){S.tenOk=false;S.wins={};S.lastWin=[];save();render(true);return}
+  if(a==='treset'){S.wins={};S.lastWin=[];save();render(true);return}
+  if(a==='tundo'){const l=(S.lastWin||[]).pop();if(l)delete S.wins[l];save();render(true);return}
+  if(a==='done'){const i=+ds.i;if(!S.start)S.start=today();S.done[D[i].id]=today();if(i===D.length-1)S.finish=today();save(true);render(true);
+    const ni=i+1<D.length?status(i+1):null;
+    modal(`<h3 class="script" style="font-size:34px">Зупинку пройдено</h3><p>${i===D.length-1?'Ти пройшла всю дорогу. Тепер карта живе разом з тобою.':ni==='open'?'Можна відпочити до завтра, а можна, якщо є сили, піти ще на одну зупинку сьогодні.':'Наступна зупинка відкриється завтра. Побудь із тим, що сьогодні з’явилося.'}</p><div class="row" style="--c:${COL[D[Math.min(i+1,D.length-1)].ch]}">${i===D.length-1?'<a class="btn" href="#karta-zhyve" data-close>Моя карта живе</a>':ni==='open'?`<a class="btn" href="#day-${i+2}" data-close>Ще одна зупинка</a><a class="btn alt" href="#" data-close>До завтра</a>`:'<a class="btn" href="#" data-close>До дороги</a>'}</div>`);return}
+  if(a==='undone'){delete S.done[D[+ds.i].id];save(true);render(true);return}
+  if(a==='export'){const txt=exportText();modal(`<h3>Мої записи</h3><p class="cap">Усе, що ти записала в зошиті, одним текстом.</p><textarea readonly style="height:240px;overflow:auto;line-height:1.5;background:none;border:1px solid var(--line);padding:8px;font-size:14px" aria-label="Мої записи">${esc(txt)}</textarea><div class="row" style="--c:${COL[1]}"><button class="btn" data-dact="copy">Копіювати</button>${downloads?'<button class="btn alt" data-dact="dl">Зберегти файл</button>':''}<button class="btn alt" data-close>Закрити</button></div>`);dlg._txt=txt;return}
+  if(a==='about'){modal(`<h3>Про зошит</h3><p>Мандрівний зошит «Карта бажань». Авторка — Ірина Касьяненко · ArtCoach, Instagram <a href="https://instagram.com/irina_artcouch_psy">@irina_artcouch_psy</a>.</p><h4 style="font-size:20px;margin-top:12px">Джерела і натхнення</h4><ul class="st" style="font-size:14px"><li>Ірина Касьяненко. Презентація-практикум «Мапа бажань» (2025): огляд року за галереєю, дев’ять квадратів, план по місяцях, декомпозиція цілі, ритуали завершення.</li><li>Добірка арттерапевтичних і МАК-технік з марафону: техніки за мотивами методики мандали Дж. Келлог, «9 маленьких мандал» А. Коробкіна, «Каракулі і метаморфози» О. Копитіна, «Чорний квадрат» В. Назаревича, «Моє життя як…», «Хочу–Можу–Треба», «Голос мотиву». Переказано своїми словами і адаптовано для самостійної роботи.</li><li>Габріеле Еттінген. «Rethinking Positive Thinking: Inside the New Science of Motivation» (2014) і метод WOOP (woopmylife.org).</li><li>Kappes H. B., Oettingen G. Positive fantasies about idealized futures sap energy. Journal of Experimental Social Psychology, 2011.</li><li>Pham L. B., Taylor S. E. From thought to action: effects of process- versus outcome-based mental simulations on performance. Personality and Social Psychology Bulletin, 1999.</li><li>Метод попарного порівняння для визначення пріоритетів (вправа «Терези»).</li><li>Сітка з дев’яти зон і традиційні кольори секторів походять з традиції фен-шуй. Тут вони використані лише як структура і гра.</li></ul><div class="row" style="--c:${COL[1]}"><button class="btn" data-close>Закрити</button></div>`);return}
+  if(a==='settings'){modal(`<h3>Налаштування</h3><ul class="checks"><li><label><input type="checkbox" id="set-free" data-set="free" ${S.free?'checked':''}><span>Відкрити всі зупинки одразу (без черги й очікування)</span></label></li></ul><p class="cap">${saveText()}</p><div class="row" style="--c:${COL[9]}"><button class="btn alt" data-dact="reset">Почати мандрівку заново</button><button class="btn" style="--c:${COL[1]}" data-close>Готово</button></div>`);return}
+});
+dlg.addEventListener('click',async e=>{
+  const t=e.target.closest('[data-close],[data-dact]');if(e.target===dlg){dlg.close();return}if(!t)return;
+  if(t.dataset.close!=null){dlg.close();return}
+  const a=t.dataset.dact;
+  if(a==='copy'){try{await navigator.clipboard.writeText(dlg._txt);toast('Скопійовано')}catch(err){const ta=dlg.querySelector('textarea');ta.select();toast('Виділено, скопіюй вручну')}}
+  if(a==='dl'){try{await downloads.save({filename:'karta-bazhan-zapysy.txt',data:dlg._txt});toast('Файл збережено')}catch(err){toast('Не вдалося зберегти файл')}}
+  if(a==='reset'){dlg.innerHTML=`<h3>Почати заново?</h3><p>Усі записи, бажання і пройдені зупинки буде стерто. Перед цим можна скопіювати «Мої записи».</p><div class="row" style="--c:${COL[9]}"><button class="btn" data-dact="reset2">Так, стерти все</button><button class="btn alt" data-close>Скасувати</button></div>`}
+  if(a==='reset2'){S=blank();save(true);dlg.close();location.hash='';render();toast('Мандрівка починається знову')}
+});
+dlg.addEventListener('change',e=>{if(e.target.dataset.set==='free'){S.free=e.target.checked;save(true);render(true)}});
+
+/* ---------- boot ---------- */
+function start(data){if(data&&data.v)S=Object.assign(blank(),data);render()}
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+(async()=>{
+  try{
+    if(!window.claude||!window.claude.use)return;
+    claude.use('downloads').then(d=>{downloads=d}).catch(()=>{});
+    const [u,dbn]=await Promise.all([claude.use('user'),claude.use('db')]);
+    if(!u||!dbn)return;
+    const uid=await u.id();if(!uid)return;
+    db=dbn;const ref=db.doc('data/users/'+uid+'/state');
+    const snap=await Promise.race([ref.get(),new Promise((_,r)=>setTimeout(()=>r(new Error('t')),10000))]);
+    if(snap.exists){const r=snap.data();if(r&&r.updated>S.updated){try{S=Object.assign(blank(),JSON.parse(r.json));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}render(true)}catch(e){}}}
+    else if(snap.metadata&&snap.metadata.fromCache)return;
+    docRef=ref;syncState='cloud';
+    if(!snap.exists||snap.data().updated<S.updated)remote();
+    const el=document.getElementById('savest');if(el)el.textContent=saveText();
+  }catch(e){}
+})();
+}
+</script>
+</body>
+</html>
