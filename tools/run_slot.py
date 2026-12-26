@@ -53,7 +53,8 @@ for s in data.get(D, []):
         elif s.get("photos"):
             fl={f"p{i}":os.path.join(ROOT,x) for i,x in enumerate(s["photos"])}
             media=[{"type":"photo","media":f"attach://p{i}"} for i in range(len(fl))]
-            media[0].update({"caption":html_(t),"parse_mode":"HTML"})
+            long_=len(t)>1000
+            if not long_: media[0].update({"caption":html_(t),"parse_mode":"HTML"})
             url=f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMediaGroup"
             b=uuid.uuid4().hex; body=f'--{b}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n{CHAT}\r\n--{b}\r\nContent-Disposition: form-data; name="media"\r\n\r\n{json.dumps(media)}\r\n'.encode()
             for k,fp in fl.items():
@@ -61,6 +62,7 @@ for s in data.get(D, []):
             body+=f"--{b}--\r\n".encode()
             r=json.load(urllib.request.urlopen(urllib.request.Request(url,data=body,headers={"Content-Type":f"multipart/form-data; boundary={b}"})))
             assert r["ok"], r; mid=r["result"][0]["message_id"]
+            if long_: tg("sendMessage", {"chat_id": CHAT, "text": html_(t), "parse_mode": "HTML", "link_preview_options": {"is_disabled": True}})
         elif s.get("photo"):
             mid = tg("sendPhoto", {"chat_id": CHAT, "caption": html_(t), "parse_mode": "HTML"}, {"photo": os.path.join(ROOT, s["photo"])})
         else:
